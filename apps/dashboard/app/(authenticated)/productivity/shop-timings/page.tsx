@@ -2,6 +2,7 @@
 
 import { ResourcePage } from "@/shared/data-view/resource-page"
 import { ColumnHeader } from "@/shared/data-view/table-view"
+import FormDialog from "@/shared/components/form-dialog"
 import { ShopTimingForm } from "@/modules/shop-timings/shop-timing-form"
 import { SHOP_TIMING_ROUTES } from "@garage/api"
 import type { ShopTimingsClient } from "@garage/api"
@@ -11,9 +12,21 @@ export default function ShopTimingsPage() {
     return (
         <ResourcePage<ShopTimingsClient>
             pageTitle="Shop Timings"
-            title="Shop Timing"
             routeKey={SHOP_TIMING_ROUTES.INDEX}
             getClient={(api) => api.shopTimings}
+            headerProps={({ selectedItem, invalidateQuery }) => ({
+                actions: (
+                    <FormDialog title="Shop Timing">
+                        {(resourceId) => (
+                            <ShopTimingForm
+                                resourceId={resourceId}
+                                initialData={selectedItem}
+                                onSuccess={invalidateQuery}
+                            />
+                        )}
+                    </FormDialog>
+                ),
+            })}
             columns={({ actionsColumn }) => [
                 {
                     accessorKey: "title",
@@ -45,13 +58,6 @@ export default function ShopTimingsPage() {
                 },
                 actionsColumn(),
             ]}
-            renderForm={({ resourceId, initialData, onSuccess }) => (
-                <ShopTimingForm
-                    resourceId={resourceId}
-                    initialData={initialData}
-                    onSuccess={onSuccess}
-                />
-            )}
         />
     )
 }

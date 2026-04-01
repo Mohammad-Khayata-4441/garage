@@ -2,6 +2,7 @@
 
 import { ResourcePage } from "@/shared/data-view/resource-page"
 import { ColumnHeader } from "@/shared/data-view/table-view"
+import FormDialog from "@/shared/components/form-dialog"
 import { PartForm } from "@/modules/parts/part-form"
 import { Badge } from "@/shared/components/ui/badge"
 import { PARTS_ROUTES } from "@garage/api"
@@ -11,9 +12,21 @@ export default function PartsPage() {
     return (
         <ResourcePage<PartsClient>
             pageTitle="Parts"
-            title="Part"
             routeKey={PARTS_ROUTES.INDEX}
             getClient={(api) => api.parts}
+            headerProps={({ selectedItem, invalidateQuery }) => ({
+                actions: (
+                    <FormDialog title="Part">
+                        {(resourceId) => (
+                            <PartForm
+                                resourceId={resourceId}
+                                initialData={selectedItem}
+                                onSuccess={invalidateQuery}
+                            />
+                        )}
+                    </FormDialog>
+                ),
+            })}
             columns={({ actionsColumn }) => [
                 {
                     accessorKey: "title",
@@ -78,13 +91,6 @@ export default function PartsPage() {
                 },
                 actionsColumn(),
             ]}
-            renderForm={({ resourceId, initialData, onSuccess }) => (
-                <PartForm
-                    resourceId={resourceId}
-                    initialData={initialData}
-                    onSuccess={onSuccess}
-                />
-            )}
         />
     )
 }

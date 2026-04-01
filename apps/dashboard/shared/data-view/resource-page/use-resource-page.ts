@@ -25,6 +25,7 @@ export type UseResourcePageOptions<TClient extends ResourcePageClient> = {
     getClient: (api: ApiInstance) => TClient
     queryOptions?: Omit<UseQueryOptions<CrudListResponse<TClient>>, "queryKey" | "queryFn">
     paramKey?: string
+    extraParams?: Record<string, unknown>
 }
 
 export function useResourcePage<TClient extends ResourcePageClient>({
@@ -32,6 +33,7 @@ export function useResourcePage<TClient extends ResourcePageClient>({
     getClient,
     queryOptions,
     paramKey,
+    extraParams,
 }: UseResourcePageOptions<TClient>) {
     type TItem = ResourceItem<TClient>
 
@@ -44,6 +46,7 @@ export function useResourcePage<TClient extends ResourcePageClient>({
         queryKey: [routeKey],
         client,
         queryOptions,
+        extraParams,
     })
 
     const { mutateAsync: deleteItem } = useMutation({

@@ -211,6 +211,9 @@
       "name": "Taxes"
     },
     {
+      "name": "Configurations"
+    },
+    {
       "name": "Make and Models"
     }
   ],
@@ -358,6 +361,902 @@
                 },
                 "example": {
                   "message": "Logged out successfully."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/home": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Home Dashboard",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "filters": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "string"
+                        },
+                        "start_date": {
+                          "type": "string"
+                        },
+                        "end_date": {
+                          "type": "string"
+                        },
+                        "available_periods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "financial_filters": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "string"
+                        },
+                        "start_date": {
+                          "type": "string"
+                        },
+                        "end_date": {
+                          "type": "string"
+                        },
+                        "available_periods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "work_orders_filters": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "string"
+                        },
+                        "start_date": {
+                          "type": "string"
+                        },
+                        "end_date": {
+                          "type": "string"
+                        },
+                        "available_periods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "appointments_filters": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "string"
+                        },
+                        "start_date": {
+                          "type": "string"
+                        },
+                        "end_date": {
+                          "type": "string"
+                        },
+                        "available_periods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "sales_filters": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "string"
+                        },
+                        "start_date": {
+                          "type": "string"
+                        },
+                        "end_date": {
+                          "type": "string"
+                        },
+                        "available_periods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "purchase_filters": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "string"
+                        },
+                        "start_date": {
+                          "type": "string"
+                        },
+                        "end_date": {
+                          "type": "string"
+                        },
+                        "available_periods": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "chart": {
+                      "type": "object",
+                      "properties": {
+                        "currency": {
+                          "type": "string"
+                        },
+                        "series": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "date": {
+                                "type": "string"
+                              },
+                              "income": {
+                                "type": "integer"
+                              },
+                              "expense": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "totals": {
+                      "type": "object",
+                      "properties": {
+                        "currency": {
+                          "type": "string"
+                        },
+                        "income": {
+                          "type": "integer"
+                        },
+                        "expense": {
+                          "type": "integer"
+                        },
+                        "total_income_text": {
+                          "type": "string"
+                        },
+                        "total_expense_text": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "financial_summary": {
+                      "type": "object",
+                      "properties": {
+                        "currency": {
+                          "type": "string"
+                        },
+                        "chart": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "label": {
+                                "type": "string"
+                              },
+                              "count": {
+                                "type": "integer"
+                              },
+                              "amount": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "work_orders_status": {
+                      "type": "object",
+                      "properties": {
+                        "currency": {
+                          "type": "string"
+                        },
+                        "cards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "status": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "count": {
+                                "type": "integer"
+                              },
+                              "orders_text": {
+                                "type": "string"
+                              },
+                              "amount": {
+                                "type": "integer"
+                              },
+                              "amount_text": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "totals": {
+                          "type": "object",
+                          "properties": {
+                            "orders": {
+                              "type": "integer"
+                            },
+                            "orders_text": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "integer"
+                            },
+                            "amount_text": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "appointments_summary": {
+                      "type": "object",
+                      "properties": {
+                        "totals": {
+                          "type": "object",
+                          "properties": {
+                            "completed": {
+                              "type": "object",
+                              "properties": {
+                                "count": {
+                                  "type": "integer"
+                                },
+                                "text": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "no_shows": {
+                              "type": "object",
+                              "properties": {
+                                "count": {
+                                  "type": "integer"
+                                },
+                                "text": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "no_shows_rate": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "integer"
+                                },
+                                "text": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "cancelled": {
+                              "type": "object",
+                              "properties": {
+                                "count": {
+                                  "type": "integer"
+                                },
+                                "text": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "upcoming_appointments": {
+                      "type": "object",
+                      "properties": {
+                        "selected_filter": {
+                          "type": "string"
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "current_page": {
+                              "type": "integer"
+                            },
+                            "last_page": {
+                              "type": "integer"
+                            },
+                            "per_page": {
+                              "type": "integer"
+                            },
+                            "total": {
+                              "type": "integer"
+                            },
+                            "from": {
+                              "type": "integer"
+                            },
+                            "to": {
+                              "type": "integer"
+                            },
+                            "filter": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "today": {
+                          "type": "object",
+                          "properties": {
+                            "count": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "job_card_id": {
+                                    "type": "integer"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "date": {
+                                    "type": "string"
+                                  },
+                                  "from_time": {
+                                    "type": "string"
+                                  },
+                                  "to_time": {
+                                    "type": "string"
+                                  },
+                                  "customer_id": {
+                                    "type": "integer"
+                                  },
+                                  "vehicle_id": {
+                                    "type": "integer"
+                                  },
+                                  "service_writer_id": {
+                                    "type": "integer"
+                                  },
+                                  "technician_id": {
+                                    "type": "integer"
+                                  },
+                                  "department_id": {
+                                    "type": "integer"
+                                  },
+                                  "status": {
+                                    "type": "string"
+                                  },
+                                  "notes": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "tomorrow": {
+                          "type": "object",
+                          "properties": {
+                            "count": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          }
+                        },
+                        "this_week": {
+                          "type": "object",
+                          "properties": {
+                            "count": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "start_date": {
+                              "type": "string"
+                            },
+                            "end_date": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          }
+                        },
+                        "next_week": {
+                          "type": "object",
+                          "properties": {
+                            "count": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "start_date": {
+                              "type": "string"
+                            },
+                            "end_date": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "items_totals": {
+                      "type": "object",
+                      "properties": {
+                        "parts": {
+                          "type": "integer"
+                        },
+                        "services": {
+                          "type": "integer"
+                        },
+                        "service_groups": {
+                          "type": "integer"
+                        },
+                        "total_items": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "customers_totals": {
+                      "type": "object",
+                      "properties": {
+                        "individuals": {
+                          "type": "integer"
+                        },
+                        "companies": {
+                          "type": "integer"
+                        },
+                        "fleets": {
+                          "type": "integer"
+                        },
+                        "insurers": {
+                          "type": "integer"
+                        },
+                        "total_customers": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "body_types_vehicle_totals": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "body_type_id": {
+                            "type": "integer"
+                          },
+                          "body_type": {
+                            "type": "string"
+                          },
+                          "vehicles_count": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "make_model_vehicle_totals": {
+                      "type": "object",
+                      "properties": {
+                        "makes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "make": {
+                                "type": "string"
+                              },
+                              "vehicles_count": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        },
+                        "models": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "make": {
+                                "type": "string"
+                              },
+                              "model": {
+                                "type": "string"
+                              },
+                              "vehicles_count": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "sales_totals": {
+                      "type": "object",
+                      "properties": {
+                        "inspections": {
+                          "type": "integer"
+                        },
+                        "estimates": {
+                          "type": "integer"
+                        },
+                        "invoices": {
+                          "type": "integer"
+                        },
+                        "total_sales_documents": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "purchase_totals": {
+                      "type": "object",
+                      "properties": {
+                        "purchase_orders": {
+                          "type": "integer"
+                        },
+                        "bills": {
+                          "type": "integer"
+                        },
+                        "expenses": {
+                          "type": "integer"
+                        },
+                        "total_purchase_documents": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "filters": {
+                    "period": "this_month",
+                    "start_date": "2026-03-01",
+                    "end_date": "2026-03-30",
+                    "available_periods": [
+                      "today",
+                      "yesterday",
+                      "this_week",
+                      "this_month",
+                      "last_month",
+                      "last_3_months",
+                      "last_6_months",
+                      "last_year",
+                      "year_to_date",
+                      "all_time",
+                      "custom"
+                    ]
+                  },
+                  "financial_filters": {
+                    "period": "this_month",
+                    "start_date": "2026-03-01",
+                    "end_date": "2026-03-30",
+                    "available_periods": [
+                      "today",
+                      "yesterday",
+                      "this_week",
+                      "this_month",
+                      "last_month",
+                      "last_3_months",
+                      "last_6_months",
+                      "last_year",
+                      "year_to_date",
+                      "all_time",
+                      "custom"
+                    ]
+                  },
+                  "work_orders_filters": {
+                    "period": "this_month",
+                    "start_date": "2026-03-01",
+                    "end_date": "2026-03-30",
+                    "available_periods": [
+                      "today",
+                      "yesterday",
+                      "this_week",
+                      "this_month",
+                      "last_month",
+                      "last_3_months",
+                      "last_6_months",
+                      "last_year",
+                      "year_to_date",
+                      "all_time",
+                      "custom"
+                    ]
+                  },
+                  "appointments_filters": {
+                    "period": "this_month",
+                    "start_date": "2026-03-01",
+                    "end_date": "2026-03-30",
+                    "available_periods": [
+                      "today",
+                      "yesterday",
+                      "this_week",
+                      "this_month",
+                      "last_month",
+                      "last_3_months",
+                      "last_6_months",
+                      "last_year",
+                      "year_to_date",
+                      "all_time",
+                      "custom"
+                    ]
+                  },
+                  "sales_filters": {
+                    "period": "this_month",
+                    "start_date": "2026-03-01",
+                    "end_date": "2026-03-30",
+                    "available_periods": [
+                      "today",
+                      "yesterday",
+                      "this_week",
+                      "this_month",
+                      "last_month",
+                      "last_3_months",
+                      "last_6_months",
+                      "last_year",
+                      "year_to_date",
+                      "all_time",
+                      "custom"
+                    ]
+                  },
+                  "purchase_filters": {
+                    "period": "this_month",
+                    "start_date": "2026-03-01",
+                    "end_date": "2026-03-30",
+                    "available_periods": [
+                      "today",
+                      "yesterday",
+                      "this_week",
+                      "this_month",
+                      "last_month",
+                      "last_3_months",
+                      "last_6_months",
+                      "last_year",
+                      "year_to_date",
+                      "all_time",
+                      "custom"
+                    ]
+                  },
+                  "chart": {
+                    "currency": "AED",
+                    "series": [
+                      {
+                        "date": "2026-03-29",
+                        "income": 25000,
+                        "expense": 0
+                      },
+                      {
+                        "date": "2026-03-30",
+                        "income": 0,
+                        "expense": 0
+                      }
+                    ]
+                  },
+                  "totals": {
+                    "currency": "AED",
+                    "income": 25000,
+                    "expense": 0,
+                    "total_income_text": "AED 25,000.00",
+                    "total_expense_text": "AED 0.00"
+                  },
+                  "financial_summary": {
+                    "currency": "AED",
+                    "chart": [
+                      {
+                        "label": "Invoices",
+                        "count": 1,
+                        "amount": 25000
+                      },
+                      {
+                        "label": "Expenses",
+                        "count": 0,
+                        "amount": 0
+                      },
+                      {
+                        "label": "Bills",
+                        "count": 0,
+                        "amount": 0
+                      }
+                    ]
+                  },
+                  "work_orders_status": {
+                    "currency": "AED",
+                    "cards": [
+                      {
+                        "status": "draft",
+                        "label": "Draft",
+                        "count": 1,
+                        "orders_text": "1 Orders",
+                        "amount": 0,
+                        "amount_text": "AED 0.00"
+                      },
+                      {
+                        "status": "check_in",
+                        "label": "Check In",
+                        "count": 1,
+                        "orders_text": "1 Orders",
+                        "amount": 0,
+                        "amount_text": "AED 0.00"
+                      }
+                    ],
+                    "totals": {
+                      "orders": 2,
+                      "orders_text": "2 Orders",
+                      "amount": 0,
+                      "amount_text": "AED 0.00"
+                    }
+                  },
+                  "appointments_summary": {
+                    "totals": {
+                      "completed": {
+                        "count": 0,
+                        "text": "0 Appt."
+                      },
+                      "no_shows": {
+                        "count": 0,
+                        "text": "0 Appt."
+                      },
+                      "no_shows_rate": {
+                        "value": 0,
+                        "text": "0%"
+                      },
+                      "cancelled": {
+                        "count": 0,
+                        "text": "0 Appt."
+                      }
+                    }
+                  },
+                  "upcoming_appointments": {
+                    "selected_filter": "today",
+                    "pagination": {
+                      "current_page": 1,
+                      "last_page": 1,
+                      "per_page": 10,
+                      "total": 1,
+                      "from": 1,
+                      "to": 1,
+                      "filter": "today"
+                    },
+                    "today": {
+                      "count": 1,
+                      "text": "1 Appt.",
+                      "date": "2026-03-30",
+                      "details": [
+                        {
+                          "id": 1,
+                          "job_card_id": 1,
+                          "title": "Oil Change Appointment",
+                          "date": "2026-03-30",
+                          "from_time": "10:00:00",
+                          "to_time": "11:00:00",
+                          "customer_id": 1,
+                          "vehicle_id": 1,
+                          "service_writer_id": 1,
+                          "technician_id": 2,
+                          "department_id": 1,
+                          "status": "confirmed",
+                          "notes": "Customer requested quick service"
+                        }
+                      ]
+                    },
+                    "tomorrow": {
+                      "count": 0,
+                      "text": "0 Appt.",
+                      "date": "2026-03-31",
+                      "details": []
+                    },
+                    "this_week": {
+                      "count": 1,
+                      "text": "1 Appt.",
+                      "start_date": "2026-03-30",
+                      "end_date": "2026-04-05",
+                      "details": []
+                    },
+                    "next_week": {
+                      "count": 0,
+                      "text": "0 Appt.",
+                      "start_date": "2026-04-06",
+                      "end_date": "2026-04-12",
+                      "details": []
+                    }
+                  },
+                  "items_totals": {
+                    "parts": 10,
+                    "services": 8,
+                    "service_groups": 3,
+                    "total_items": 21
+                  },
+                  "customers_totals": {
+                    "individuals": 5,
+                    "companies": 2,
+                    "fleets": 1,
+                    "insurers": 1,
+                    "total_customers": 9
+                  },
+                  "body_types_vehicle_totals": [
+                    {
+                      "body_type_id": 1,
+                      "body_type": "Sedan",
+                      "vehicles_count": 4
+                    }
+                  ],
+                  "make_model_vehicle_totals": {
+                    "makes": [
+                      {
+                        "make": "Toyota",
+                        "vehicles_count": 3
+                      }
+                    ],
+                    "models": [
+                      {
+                        "make": "Toyota",
+                        "model": "Camry",
+                        "vehicles_count": 2
+                      }
+                    ]
+                  },
+                  "sales_totals": {
+                    "inspections": 2,
+                    "estimates": 1,
+                    "invoices": 1,
+                    "total_sales_documents": 4
+                  },
+                  "purchase_totals": {
+                    "purchase_orders": 1,
+                    "bills": 0,
+                    "expenses": 0,
+                    "total_purchase_documents": 1
+                  }
                 }
               }
             }
@@ -1283,6 +2182,222 @@
       }
     },
     "/api/customers/{id}": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "customer_type_id": {
+                          "type": "integer"
+                        },
+                        "salutation": {
+                          "type": "string"
+                        },
+                        "first_name": {
+                          "type": "string"
+                        },
+                        "last_name": {
+                          "type": "string"
+                        },
+                        "company_name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "phone": {
+                          "type": "string"
+                        },
+                        "alternate_phone": {
+                          "type": "string"
+                        },
+                        "opening_balance": {
+                          "type": "integer"
+                        },
+                        "credit_limit": {
+                          "type": "integer"
+                        },
+                        "website": {
+                          "type": "string"
+                        },
+                        "referral_source_id": {
+                          "type": "integer"
+                        },
+                        "payment_terms_id": {
+                          "type": "integer"
+                        },
+                        "address_line_1": {
+                          "type": "string"
+                        },
+                        "address_line_2": {
+                          "type": "string"
+                        },
+                        "country_id": {
+                          "type": "integer"
+                        },
+                        "state_id": {
+                          "type": "integer"
+                        },
+                        "city": {
+                          "type": "string"
+                        },
+                        "zip_code": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "customer_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "referral_source": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "payment_term": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "days": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "country": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "code": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "state": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "code": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "customer_type_id": 1,
+                    "salutation": "Mr",
+                    "first_name": "John",
+                    "last_name": "Doe",
+                    "company_name": "Doe Holdings",
+                    "email": "john@example.com",
+                    "phone": "0501234567",
+                    "alternate_phone": "0551234567",
+                    "opening_balance": 0,
+                    "credit_limit": 5000,
+                    "website": "https://example.com",
+                    "referral_source_id": 1,
+                    "payment_terms_id": 1,
+                    "address_line_1": "Street 10",
+                    "address_line_2": "Near Central Plaza",
+                    "country_id": 1,
+                    "state_id": 1,
+                    "city": "Dubai",
+                    "zip_code": "00000",
+                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "updated_at": "2026-03-23T12:00:00.000000Z",
+                    "customer_type": {
+                      "id": 1,
+                      "name": "Retail"
+                    },
+                    "referral_source": {
+                      "id": 1,
+                      "name": "Website"
+                    },
+                    "payment_term": {
+                      "id": 1,
+                      "title": "Net 30",
+                      "days": 30
+                    },
+                    "country": {
+                      "id": 1,
+                      "name": "United Arab Emirates",
+                      "code": "AE"
+                    },
+                    "state": {
+                      "id": 1,
+                      "name": "Dubai",
+                      "code": "DU"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "Customers"
@@ -1686,6 +2801,309 @@
                           "email": "dup@example.com"
                         }
                       }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customers/{id}/add-note": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Add Note",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "note": "Customer prefers afternoon appointments."
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "customer_id": {
+                          "type": "integer"
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Customer note added successfully.",
+                  "data": {
+                    "id": 1,
+                    "customer_id": 1,
+                    "note": "Customer prefers afternoon appointments.",
+                    "created_at": "2026-03-27T15:00:00.000000Z",
+                    "updated_at": "2026-03-27T15:00:00.000000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customers/{id}/delete-note": {
+      "delete": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Delete Note",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note_id": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "note_id": 1
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Customer note deleted successfully."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customers/{id}/update-permissions": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Update Permissions",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "can_view_customers": {
+                    "type": "boolean"
+                  },
+                  "can_create_customers": {
+                    "type": "boolean"
+                  },
+                  "can_update_customers": {
+                    "type": "boolean"
+                  },
+                  "can_delete_customers": {
+                    "type": "boolean"
+                  },
+                  "can_view_invoices": {
+                    "type": "boolean"
+                  },
+                  "can_create_invoices": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "can_view_customers": true,
+                "can_create_customers": false,
+                "can_update_customers": true,
+                "can_delete_customers": false,
+                "can_view_invoices": true,
+                "can_create_invoices": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "first_name": {
+                          "type": "string"
+                        },
+                        "last_name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "can_view_customers": {
+                          "type": "boolean"
+                        },
+                        "can_create_customers": {
+                          "type": "boolean"
+                        },
+                        "can_update_customers": {
+                          "type": "boolean"
+                        },
+                        "can_delete_customers": {
+                          "type": "boolean"
+                        },
+                        "can_view_invoices": {
+                          "type": "boolean"
+                        },
+                        "can_create_invoices": {
+                          "type": "boolean"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Customer permissions updated successfully.",
+                  "data": {
+                    "id": 1,
+                    "first_name": "John",
+                    "last_name": "Doe",
+                    "email": "john@example.com",
+                    "can_view_customers": true,
+                    "can_create_customers": false,
+                    "can_update_customers": true,
+                    "can_delete_customers": false,
+                    "can_view_invoices": true,
+                    "can_create_invoices": false,
+                    "updated_at": "2026-03-27T16:00:00.000000Z"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "object",
+                      "properties": {
+                        "permissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Validation failed.",
+                  "errors": {
+                    "permissions": [
+                      "At least one permission field (can_*) is required."
                     ]
                   }
                 }
@@ -2258,7 +3676,7 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
                         "created_at": {
@@ -2277,7 +3695,7 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
+                    "title": "Black",
                     "created_at": "2026-03-23T12:00:00.000000Z",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
@@ -2365,7 +3783,7 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
                         "created_at": {
@@ -2384,7 +3802,7 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
+                    "title": "Black",
                     "created_at": "2026-03-23T12:00:00.000000Z",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
@@ -3658,7 +5076,7 @@
                           "id": {
                             "type": "integer"
                           },
-                          "name": {
+                          "title": {
                             "type": "string"
                           },
                           "created_at": {
@@ -3701,7 +5119,7 @@
                   "data": [
                     {
                       "id": 1,
-                      "name": "Sample Item",
+                      "title": "Automatic",
                       "created_at": "2026-03-23T12:00:00.000000Z",
                       "updated_at": "2026-03-23T12:00:00.000000Z"
                     }
@@ -3760,7 +5178,7 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
                         "created_at": {
@@ -3779,7 +5197,7 @@
                   "message": "Created successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
+                    "title": "Automatic",
                     "created_at": "2026-03-23T12:00:00.000000Z",
                     "updated_at": "2026-03-23T12:00:00.000000Z"
                   }
@@ -3841,7 +5259,7 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
                         "created_at": {
@@ -3860,7 +5278,7 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
+                    "title": "Automatic",
                     "created_at": "2026-03-23T12:00:00.000000Z",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
@@ -3929,7 +5347,7 @@
                           "id": {
                             "type": "integer"
                           },
-                          "name": {
+                          "title": {
                             "type": "string"
                           },
                           "created_at": {
@@ -3972,7 +5390,7 @@
                   "data": [
                     {
                       "id": 1,
-                      "name": "Sample Item",
+                      "title": "Black",
                       "created_at": "2026-03-23T12:00:00.000000Z",
                       "updated_at": "2026-03-23T12:00:00.000000Z"
                     }
@@ -4031,7 +5449,7 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
                         "created_at": {
@@ -4050,7 +5468,7 @@
                   "message": "Created successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
+                    "title": "Black",
                     "created_at": "2026-03-23T12:00:00.000000Z",
                     "updated_at": "2026-03-23T12:00:00.000000Z"
                   }
@@ -4112,7 +5530,7 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
                         "created_at": {
@@ -4131,7 +5549,7 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
+                    "title": "Black",
                     "created_at": "2026-03-23T12:00:00.000000Z",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
@@ -4200,7 +5618,37 @@
                           "id": {
                             "type": "integer"
                           },
-                          "name": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "customer_id": {
+                            "type": "integer"
+                          },
+                          "vehicle_id": {
+                            "type": "integer"
+                          },
+                          "sales_person_id": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "department_id": {
+                            "type": "integer"
+                          },
+                          "check_in_date": {
+                            "type": "string"
+                          },
+                          "km_in": {
+                            "type": "integer"
+                          },
+                          "tax_inclusive": {
+                            "type": "string"
+                          },
+                          "discount_type": {
+                            "type": "string"
+                          },
+                          "discount_at": {
                             "type": "string"
                           },
                           "created_at": {
@@ -4210,6 +5658,29 @@
                           "updated_at": {
                             "type": "string",
                             "format": "date-time"
+                          },
+                          "labels": {
+                            "type": "array",
+                            "items": {}
+                          },
+                          "documents": {
+                            "type": "array",
+                            "items": {}
+                          },
+                          "purchase_orders_count": {
+                            "type": "integer"
+                          },
+                          "bills_count": {
+                            "type": "integer"
+                          },
+                          "expenses_count": {
+                            "type": "integer"
+                          },
+                          "tasks_count": {
+                            "type": "integer"
+                          },
+                          "appointments_count": {
+                            "type": "integer"
                           }
                         }
                       }
@@ -4243,9 +5714,26 @@
                   "data": [
                     {
                       "id": 1,
-                      "name": "Sample Item",
+                      "title": "Job Card 001",
+                      "customer_id": 1,
+                      "vehicle_id": 1,
+                      "sales_person_id": 1,
+                      "status": "draft",
+                      "department_id": 1,
+                      "check_in_date": "2026-03-18",
+                      "km_in": 50000,
+                      "tax_inclusive": "Tax Inclusive",
+                      "discount_type": "no",
+                      "discount_at": "inclusive_of_tax",
                       "created_at": "2026-03-23T12:00:00.000000Z",
-                      "updated_at": "2026-03-23T12:00:00.000000Z"
+                      "updated_at": "2026-03-23T12:00:00.000000Z",
+                      "labels": [],
+                      "documents": [],
+                      "purchase_orders_count": 0,
+                      "bills_count": 0,
+                      "expenses_count": 0,
+                      "tasks_count": 0,
+                      "appointments_count": 0
                     }
                   ],
                   "meta": {
@@ -4572,6 +6060,242 @@
       }
     },
     "/api/vehicles/{id}": {
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "shop_type_id": {
+                          "type": "integer"
+                        },
+                        "vehicle_body_type_id": {
+                          "type": "integer"
+                        },
+                        "vehicle_fuel_type_id": {
+                          "type": "integer"
+                        },
+                        "vehicle_transmission_id": {
+                          "type": "integer"
+                        },
+                        "vehicle_color_id": {
+                          "type": "integer"
+                        },
+                        "image": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "image_url": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "make": {
+                          "type": "string"
+                        },
+                        "model": {
+                          "type": "string"
+                        },
+                        "year": {
+                          "type": "string"
+                        },
+                        "sub_model": {
+                          "type": "string"
+                        },
+                        "license_plate": {
+                          "type": "string"
+                        },
+                        "vin_number": {
+                          "type": "string"
+                        },
+                        "engine_number": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "engine_size": {
+                          "type": "string"
+                        },
+                        "drivetrain": {
+                          "type": "string"
+                        },
+                        "reg_date": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "mfg_date": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "parked_at": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "mileage": {
+                          "type": "string"
+                        },
+                        "owners_number": {
+                          "type": "string"
+                        },
+                        "front_tire_size": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "rear_tire_size": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "shop_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "vehicle_body_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "vehicle_fuel_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "vehicle_transmission": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "vehicle_color": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "code": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "shop_type_id": 1,
+                    "vehicle_body_type_id": 1,
+                    "vehicle_fuel_type_id": 1,
+                    "vehicle_transmission_id": 1,
+                    "vehicle_color_id": 1,
+                    "image": null,
+                    "image_url": null,
+                    "make": "Toyota",
+                    "model": "Camry",
+                    "year": "2024",
+                    "sub_model": "LE",
+                    "license_plate": "ABC-123",
+                    "vin_number": "1HGBH41JXMN109186",
+                    "engine_number": null,
+                    "engine_size": "2.5L",
+                    "drivetrain": "FWD",
+                    "reg_date": null,
+                    "mfg_date": null,
+                    "parked_at": null,
+                    "mileage": "10000",
+                    "owners_number": "1",
+                    "front_tire_size": null,
+                    "rear_tire_size": null,
+                    "note": "New vehicle",
+                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "updated_at": "2026-03-23T12:00:00.000000Z",
+                    "shop_type": {
+                      "id": 1,
+                      "title": "Main Workshop"
+                    },
+                    "vehicle_body_type": {
+                      "id": 1,
+                      "title": "Sedan"
+                    },
+                    "vehicle_fuel_type": {
+                      "id": 1,
+                      "title": "Petrol"
+                    },
+                    "vehicle_transmission": {
+                      "id": 1,
+                      "title": "Automatic"
+                    },
+                    "vehicle_color": {
+                      "id": 1,
+                      "title": "Red",
+                      "code": "RD"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "Vehicles"
@@ -4589,12 +6313,16 @@
                   },
                   "license_plate": {
                     "type": "string"
+                  },
+                  "drivetrain": {
+                    "type": "string"
                   }
                 }
               },
               "example": {
                 "mileage": "12000",
-                "license_plate": "ABC-123"
+                "license_plate": "ABC-123",
+                "drivetrain": "FWD"
               }
             }
           }
@@ -5097,6 +6825,108 @@
                           "service_code": "SVC-001"
                         }
                       }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/get-makes": {
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Get Makes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    "Toyota",
+                    "Honda"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/get-models": {
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Get Models",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    "Camry",
+                    "Corolla"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "object",
+                      "properties": {
+                        "make": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Validation failed.",
+                  "errors": {
+                    "make": [
+                      "The make field is required."
                     ]
                   }
                 }
@@ -5630,28 +7460,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "remark": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Customer remark updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "customer_remarks": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "remark": "Updated remark",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:10:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -5765,11 +7619,31 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     }
                   }
                 },
                 "example": {
-                  "message": "Deleted successfully."
+                  "message": "Customer remark deleted successfully.",
+                  "data": {
+                    "id": 1,
+                    "title": "Job Card 001",
+                    "customer_remarks": []
+                  }
                 }
               }
             }
@@ -5905,28 +7779,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "recommendation": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Shop recommendation added successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "shop_recommendations": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "recommendation": "Replace brake pads",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:00:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -6174,28 +8072,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "recommendation": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Shop recommendation updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "shop_recommendations": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "recommendation": "Updated recommendation",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:10:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -6309,11 +8231,31 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     }
                   }
                 },
                 "example": {
-                  "message": "Deleted successfully."
+                  "message": "Shop recommendation deleted successfully.",
+                  "data": {
+                    "id": 1,
+                    "title": "Job Card 001",
+                    "shop_recommendations": []
+                  }
                 }
               }
             }
@@ -6449,28 +8391,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "remark": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Customer remark added successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "customer_remarks": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "remark": "Customer requested wash",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:00:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -7090,6 +9056,156 @@
       }
     },
     "/api/employees/{id}": {
+      "get": {
+        "tags": [
+          "Employees"
+        ],
+        "summary": "Show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "first_name": {
+                          "type": "string"
+                        },
+                        "last_name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "phone": {
+                          "type": "string"
+                        },
+                        "department_id": {
+                          "type": "integer"
+                        },
+                        "position": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "track_attendance": {
+                          "type": "boolean"
+                        },
+                        "notify_owner_when_punch_in_out": {
+                          "type": "boolean"
+                        },
+                        "shop_calender_id": {
+                          "type": "integer"
+                        },
+                        "shop_timing_id": {
+                          "type": "integer"
+                        },
+                        "geo_fence_radius": {
+                          "type": "integer"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "department": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "shop_calender": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "shop_timing": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "first_name": "Jane",
+                    "last_name": "Smith",
+                    "email": "jane@example.com",
+                    "phone": "0501234567",
+                    "department_id": 1,
+                    "position": "Technician",
+                    "status": "active",
+                    "type": "employee",
+                    "track_attendance": true,
+                    "notify_owner_when_punch_in_out": false,
+                    "shop_calender_id": 1,
+                    "shop_timing_id": 1,
+                    "geo_fence_radius": 100,
+                    "created_at": "2026-03-24T12:00:00.000000Z",
+                    "updated_at": "2026-03-24T12:00:00.000000Z",
+                    "department": {
+                      "id": 1,
+                      "name": "Mechanical"
+                    },
+                    "shop_calender": {
+                      "id": 1,
+                      "title": "Default Calender"
+                    },
+                    "shop_timing": {
+                      "id": 1,
+                      "title": "Default Shift"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "Employees"
@@ -7403,28 +9519,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "remark": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Customer remark updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "customer_remarks": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "remark": "Updated remark",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:10:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -7538,11 +9678,31 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     }
                   }
                 },
                 "example": {
-                  "message": "Deleted successfully."
+                  "message": "Customer remark deleted successfully.",
+                  "data": {
+                    "id": 1,
+                    "title": "Job Card 001",
+                    "customer_remarks": []
+                  }
                 }
               }
             }
@@ -7795,28 +9955,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "recommendation": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Shop recommendation added successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "shop_recommendations": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "recommendation": "Replace brake pads",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:00:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -8187,28 +10371,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "recommendation": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Shop recommendation updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "shop_recommendations": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "recommendation": "Updated recommendation",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:10:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -8326,11 +10534,31 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     }
                   }
                 },
                 "example": {
-                  "message": "Deleted successfully."
+                  "message": "Shop recommendation deleted successfully.",
+                  "data": {
+                    "id": 1,
+                    "title": "Job Card 001",
+                    "shop_recommendations": []
+                  }
                 }
               }
             }
@@ -12226,7 +14454,37 @@
                           "id": {
                             "type": "integer"
                           },
-                          "name": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "customer_id": {
+                            "type": "integer"
+                          },
+                          "vehicle_id": {
+                            "type": "integer"
+                          },
+                          "sales_person_id": {
+                            "type": "integer"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "department_id": {
+                            "type": "integer"
+                          },
+                          "check_in_date": {
+                            "type": "string"
+                          },
+                          "km_in": {
+                            "type": "integer"
+                          },
+                          "tax_inclusive": {
+                            "type": "string"
+                          },
+                          "discount_type": {
+                            "type": "string"
+                          },
+                          "discount_at": {
                             "type": "string"
                           },
                           "created_at": {
@@ -12236,6 +14494,29 @@
                           "updated_at": {
                             "type": "string",
                             "format": "date-time"
+                          },
+                          "labels": {
+                            "type": "array",
+                            "items": {}
+                          },
+                          "documents": {
+                            "type": "array",
+                            "items": {}
+                          },
+                          "purchase_orders_count": {
+                            "type": "integer"
+                          },
+                          "bills_count": {
+                            "type": "integer"
+                          },
+                          "expenses_count": {
+                            "type": "integer"
+                          },
+                          "tasks_count": {
+                            "type": "integer"
+                          },
+                          "appointments_count": {
+                            "type": "integer"
                           }
                         }
                       }
@@ -12269,9 +14550,26 @@
                   "data": [
                     {
                       "id": 1,
-                      "name": "Sample Item",
+                      "title": "Job Card 001",
+                      "customer_id": 1,
+                      "vehicle_id": 1,
+                      "sales_person_id": 1,
+                      "status": "draft",
+                      "department_id": 1,
+                      "check_in_date": "2026-03-18",
+                      "km_in": 50000,
+                      "tax_inclusive": "Tax Inclusive",
+                      "discount_type": "no",
+                      "discount_at": "inclusive_of_tax",
                       "created_at": "2026-03-23T12:00:00.000000Z",
-                      "updated_at": "2026-03-23T12:00:00.000000Z"
+                      "updated_at": "2026-03-23T12:00:00.000000Z",
+                      "labels": [],
+                      "documents": [],
+                      "purchase_orders_count": 0,
+                      "bills_count": 0,
+                      "expenses_count": 0,
+                      "tasks_count": 0,
+                      "appointments_count": 0
                     }
                   ],
                   "meta": {
@@ -12311,6 +14609,15 @@
                   },
                   "status": {
                     "type": "string"
+                  },
+                  "tax_inclusive": {
+                    "type": "string"
+                  },
+                  "discount_type": {
+                    "type": "string"
+                  },
+                  "discount_at": {
+                    "type": "string"
                   }
                 }
               },
@@ -12318,7 +14625,10 @@
                 "title": "Job Card 001",
                 "customer_id": 1,
                 "vehicle_id": 1,
-                "status": "draft"
+                "status": "draft",
+                "tax_inclusive": "Tax Inclusive",
+                "discount_type": "no",
+                "discount_at": "inclusive_of_tax"
               }
             }
           }
@@ -12340,7 +14650,40 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "customer_id": {
+                          "type": "integer"
+                        },
+                        "vehicle_id": {
+                          "type": "integer"
+                        },
+                        "sales_person_id": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "department_id": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "check_in_date": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "km_in": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "tax_inclusive": {
+                          "type": "string"
+                        },
+                        "discount_type": {
+                          "type": "string"
+                        },
+                        "discount_at": {
                           "type": "string"
                         },
                         "created_at": {
@@ -12359,7 +14702,17 @@
                   "message": "Created successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
+                    "title": "Job Card 001",
+                    "customer_id": 1,
+                    "vehicle_id": 1,
+                    "sales_person_id": 1,
+                    "status": "draft",
+                    "department_id": null,
+                    "check_in_date": null,
+                    "km_in": null,
+                    "tax_inclusive": "Tax Inclusive",
+                    "discount_type": "no",
+                    "discount_at": "inclusive_of_tax",
                     "created_at": "2026-03-23T12:00:00.000000Z",
                     "updated_at": "2026-03-23T12:00:00.000000Z"
                   }
@@ -12403,6 +14756,15 @@
                     "items": {
                       "type": "integer"
                     }
+                  },
+                  "tax_inclusive": {
+                    "type": "string"
+                  },
+                  "discount_type": {
+                    "type": "string"
+                  },
+                  "discount_at": {
+                    "type": "string"
                   }
                 }
               },
@@ -12414,7 +14776,10 @@
                 "km_in": 50000,
                 "label_ids": [
                   1
-                ]
+                ],
+                "tax_inclusive": "Tax Exclusive",
+                "discount_type": "transaction_level",
+                "discount_at": "exclusive_of_tax"
               }
             }
           }
@@ -12446,12 +14811,38 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "customer_id": {
+                          "type": "integer"
+                        },
+                        "vehicle_id": {
+                          "type": "integer"
+                        },
+                        "sales_person_id": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "department_id": {
+                          "type": "integer"
+                        },
+                        "check_in_date": {
+                          "type": "string"
+                        },
+                        "km_in": {
+                          "type": "integer"
+                        },
+                        "tax_inclusive": {
+                          "type": "string"
+                        },
+                        "discount_type": {
+                          "type": "string"
+                        },
+                        "discount_at": {
+                          "type": "string"
                         },
                         "updated_at": {
                           "type": "string",
@@ -12465,8 +14856,17 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "title": "Job Card 001 Updated",
+                    "customer_id": 1,
+                    "vehicle_id": 1,
+                    "sales_person_id": 1,
+                    "status": "check_in",
+                    "department_id": 1,
+                    "check_in_date": "2026-03-18",
+                    "km_in": 50000,
+                    "tax_inclusive": "Tax Exclusive",
+                    "discount_type": "transaction_level",
+                    "discount_at": "exclusive_of_tax",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
                 }
@@ -12563,12 +14963,23 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "order_date": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "tax_inclusive": {
+                          "type": "string"
+                        },
+                        "discount_type": {
+                          "type": "string"
+                        },
+                        "discount_at": {
+                          "type": "string"
                         },
                         "updated_at": {
                           "type": "string",
@@ -12582,8 +14993,12 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "title": "Job Card 001",
+                    "order_date": "2026-03-18",
+                    "status": "draft",
+                    "tax_inclusive": "Tax Inclusive",
+                    "discount_type": "no",
+                    "discount_at": "inclusive_of_tax",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
                 }
@@ -12644,12 +15059,20 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "status": {
+                          "type": "string"
+                        },
+                        "tax_inclusive": {
+                          "type": "string"
+                        },
+                        "discount_type": {
+                          "type": "string"
+                        },
+                        "discount_at": {
+                          "type": "string"
                         },
                         "updated_at": {
                           "type": "string",
@@ -12663,8 +15086,11 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "title": "Job Card 001",
+                    "status": "in_progress",
+                    "tax_inclusive": "Tax Inclusive",
+                    "discount_type": "no",
+                    "discount_at": "inclusive_of_tax",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
                 }
@@ -12725,28 +15151,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "remark": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Customer remark added successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "customer_remarks": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "remark": "Customer requested wash",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:00:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -12810,28 +15260,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "remark": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Customer remark updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "customer_remarks": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "remark": "Updated remark",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:10:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -12866,11 +15340,31 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "customer_remarks": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     }
                   }
                 },
                 "example": {
-                  "message": "Deleted successfully."
+                  "message": "Customer remark deleted successfully.",
+                  "data": {
+                    "id": 1,
+                    "title": "Job Card 001",
+                    "customer_remarks": []
+                  }
                 }
               }
             }
@@ -12929,28 +15423,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "recommendation": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Shop recommendation added successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "shop_recommendations": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "recommendation": "Replace brake pads",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:00:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -13014,28 +15532,52 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
-                        },
-                        "updated_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "job_card_id": {
+                                "type": "integer"
+                              },
+                              "recommendation": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   }
                 },
                 "example": {
-                  "message": "Created successfully.",
+                  "message": "Shop recommendation updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
-                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                    "title": "Job Card 001",
+                    "shop_recommendations": [
+                      {
+                        "id": 1,
+                        "job_card_id": 1,
+                        "recommendation": "Updated recommendation",
+                        "created_at": "2026-03-23T12:00:00.000000Z",
+                        "updated_at": "2026-03-23T12:10:00.000000Z"
+                      }
+                    ]
                   }
                 }
               }
@@ -13070,11 +15612,31 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "shop_recommendations": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      }
                     }
                   }
                 },
                 "example": {
-                  "message": "Deleted successfully."
+                  "message": "Shop recommendation deleted successfully.",
+                  "data": {
+                    "id": 1,
+                    "title": "Job Card 001",
+                    "shop_recommendations": []
+                  }
                 }
               }
             }
@@ -13130,12 +15692,11 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "attachments": {
+                          "type": "string"
                         },
                         "updated_at": {
                           "type": "string",
@@ -13149,8 +15710,8 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "title": "Job Card 001",
+                    "attachments": "[\"job_card_attachments/file1.jpg\"]",
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
                 }
@@ -13267,12 +15828,11 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "service_writer_id": {
+                          "type": "integer"
                         },
                         "updated_at": {
                           "type": "string",
@@ -13286,8 +15846,8 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "title": "Job Card 001",
+                    "service_writer_id": 1,
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
                 }
@@ -13348,12 +15908,11 @@
                         "id": {
                           "type": "integer"
                         },
-                        "name": {
+                        "title": {
                           "type": "string"
                         },
-                        "created_at": {
-                          "type": "string",
-                          "format": "date-time"
+                        "sales_person_id": {
+                          "type": "integer"
                         },
                         "updated_at": {
                           "type": "string",
@@ -13367,8 +15926,8 @@
                   "message": "Updated successfully.",
                   "data": {
                     "id": 1,
-                    "name": "Sample Item",
-                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "title": "Job Card 001",
+                    "sales_person_id": 1,
                     "updated_at": "2026-03-23T12:10:00.000000Z"
                   }
                 }
@@ -14319,6 +16878,167 @@
       }
     },
     "/api/parts/{id}": {
+      "get": {
+        "tags": [
+          "Parts"
+        ],
+        "summary": "Show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "shop_type_id": {
+                          "type": "integer"
+                        },
+                        "category_id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "sku": {
+                          "type": "string"
+                        },
+                        "part_number": {
+                          "type": "string"
+                        },
+                        "unit_type_id": {
+                          "type": "integer"
+                        },
+                        "manufactured_by": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "location": {
+                          "type": "string"
+                        },
+                        "pricing_matrix": {
+                          "type": "string"
+                        },
+                        "department_id": {
+                          "type": "integer"
+                        },
+                        "sales_information": {
+                          "type": "boolean"
+                        },
+                        "selling_price": {
+                          "type": "string"
+                        },
+                        "sales_chart_of_account": {
+                          "type": "integer"
+                        },
+                        "purchase_information": {
+                          "type": "boolean"
+                        },
+                        "purchase_chart_of_account": {
+                          "type": "integer"
+                        },
+                        "purchase_preferred_vendor_id": {
+                          "type": "integer"
+                        },
+                        "purchase_price": {
+                          "type": "string"
+                        },
+                        "track_inventory": {
+                          "type": "boolean"
+                        },
+                        "opening_stock": {
+                          "type": "integer"
+                        },
+                        "as_on_date": {
+                          "type": "string"
+                        },
+                        "min_stock": {
+                          "type": "integer"
+                        },
+                        "max_stock": {
+                          "type": "integer"
+                        },
+                        "inventory_chart_of_account": {
+                          "type": "integer"
+                        },
+                        "tracking_type": {
+                          "type": "integer"
+                        },
+                        "inventory_purchase_price": {
+                          "type": "string"
+                        },
+                        "is_active": {
+                          "type": "boolean"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "shop_type_id": 1,
+                    "category_id": 1,
+                    "title": "Brake Pad",
+                    "sku": "BP-001",
+                    "part_number": "BP-001-A",
+                    "unit_type_id": 1,
+                    "manufactured_by": "Bosch",
+                    "description": "Front brake pad set",
+                    "location": "Rack A-3",
+                    "pricing_matrix": "Standard",
+                    "department_id": 1,
+                    "sales_information": true,
+                    "selling_price": "45.00",
+                    "sales_chart_of_account": 4000,
+                    "purchase_information": true,
+                    "purchase_chart_of_account": 5000,
+                    "purchase_preferred_vendor_id": 1,
+                    "purchase_price": "25.00",
+                    "track_inventory": true,
+                    "opening_stock": 10,
+                    "as_on_date": "2026-03-20",
+                    "min_stock": 2,
+                    "max_stock": 50,
+                    "inventory_chart_of_account": 3000,
+                    "tracking_type": 1,
+                    "inventory_purchase_price": "24.00",
+                    "is_active": true,
+                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "Parts"
@@ -15602,6 +18322,138 @@
       }
     },
     "/api/services/{id}": {
+      "get": {
+        "tags": [
+          "Services"
+        ],
+        "summary": "Show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "shop_type_id": {
+                          "type": "integer"
+                        },
+                        "category_id": {
+                          "type": "integer"
+                        },
+                        "labor_name": {
+                          "type": "string"
+                        },
+                        "service_code": {
+                          "type": "string"
+                        },
+                        "unit_type_id": {
+                          "type": "integer"
+                        },
+                        "labor_matrix": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "department_id": {
+                          "type": "integer"
+                        },
+                        "sales_information": {
+                          "type": "boolean"
+                        },
+                        "rate_type": {
+                          "type": "string"
+                        },
+                        "labor_rate_id": {
+                          "type": "integer"
+                        },
+                        "labor_hours": {
+                          "type": "string"
+                        },
+                        "sales_chart_of_account": {
+                          "type": "integer"
+                        },
+                        "selling_price": {
+                          "type": "string"
+                        },
+                        "purchase_information": {
+                          "type": "boolean"
+                        },
+                        "purchase_chart_of_account": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "purchase_preferred_vendor_id": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "purchase_price": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "is_active": {
+                          "type": "boolean"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "shop_type_id": 1,
+                    "category_id": 1,
+                    "labor_name": "Oil Change",
+                    "service_code": "SVC-001",
+                    "unit_type_id": 1,
+                    "labor_matrix": "Standard",
+                    "description": "Full synthetic oil change",
+                    "department_id": 1,
+                    "sales_information": true,
+                    "rate_type": "hourly",
+                    "labor_rate_id": 1,
+                    "labor_hours": "1.00",
+                    "sales_chart_of_account": 4000,
+                    "selling_price": "75.00",
+                    "purchase_information": false,
+                    "purchase_chart_of_account": null,
+                    "purchase_preferred_vendor_id": null,
+                    "purchase_price": null,
+                    "is_active": true,
+                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "updated_at": "2026-03-23T12:00:00.000000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "Services"
@@ -19226,6 +22078,195 @@
       }
     },
     "/api/service-groups/{id}": {
+      "get": {
+        "tags": [
+          "Service Groups"
+        ],
+        "summary": "Show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "service_name": {
+                          "type": "string"
+                        },
+                        "shop_type_id": {
+                          "type": "integer"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "inventory_category_id": {
+                          "type": "integer"
+                        },
+                        "unit_type_id": {
+                          "type": "integer"
+                        },
+                        "department_id": {
+                          "type": "integer"
+                        },
+                        "service_description": {
+                          "type": "string"
+                        },
+                        "show_as_lump_sum": {
+                          "type": "boolean"
+                        },
+                        "mark_as_recommended": {
+                          "type": "boolean"
+                        },
+                        "set_packaged_pricing": {
+                          "type": "boolean"
+                        },
+                        "selling_price": {
+                          "type": "string"
+                        },
+                        "selling_chart_of_account": {
+                          "type": "string"
+                        },
+                        "is_active": {
+                          "type": "boolean"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "shop_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "inventory_category": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "unit_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "department": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "labels": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "color_code": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": 1,
+                    "service_name": "Engine Service Group",
+                    "shop_type_id": 1,
+                    "code": "SG-001",
+                    "inventory_category_id": 1,
+                    "unit_type_id": 1,
+                    "department_id": 1,
+                    "service_description": "Common engine services",
+                    "show_as_lump_sum": false,
+                    "mark_as_recommended": true,
+                    "set_packaged_pricing": false,
+                    "selling_price": "100.00",
+                    "selling_chart_of_account": "4000",
+                    "is_active": true,
+                    "created_at": "2026-03-23T12:00:00.000000Z",
+                    "updated_at": "2026-03-23T12:00:00.000000Z",
+                    "shop_type": {
+                      "id": 1,
+                      "title": "Main Workshop"
+                    },
+                    "inventory_category": {
+                      "id": 1,
+                      "title": "Engine"
+                    },
+                    "unit_type": {
+                      "id": 1,
+                      "title": "Hour"
+                    },
+                    "department": {
+                      "id": 1,
+                      "name": "Service Department"
+                    },
+                    "labels": [
+                      {
+                        "id": 1,
+                        "title": "Recommended",
+                        "color_code": "#00AAFF"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "Service Groups"
@@ -19343,6 +22384,71 @@
                 },
                 "example": {
                   "message": "Deleted successfully."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/service-groups/{id}/toggle-status": {
+      "post": {
+        "tags": [
+          "Service Groups"
+        ],
+        "summary": "Toggle Status",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "is_active": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Service group status updated successfully.",
+                  "data": {
+                    "id": 1,
+                    "is_active": false
+                  }
                 }
               }
             }
@@ -27887,6 +30993,451 @@
                     "is_default": false,
                     "created_at": "2026-03-25T10:00:00.000000Z",
                     "updated_at": "2026-03-25T10:25:00.000000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configurations/sales_tax_discount": {
+      "put": {
+        "tags": [
+          "Configurations"
+        ],
+        "summary": "Update Sales Tax Discount",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sell_rates_tax_inclusive": {
+                    "type": "string"
+                  },
+                  "give_discounts": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "sell_rates_tax_inclusive": "Tax Exclusive",
+                "give_discounts": "transaction_level"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "sell_rates_tax_inclusive": {
+                          "type": "string"
+                        },
+                        "give_discounts": {
+                          "type": "string"
+                        },
+                        "purchase_rates_tax_inclusive": {
+                          "type": "string"
+                        },
+                        "receive_discounts": {
+                          "type": "string"
+                        },
+                        "enable_parts_issuing": {
+                          "type": "boolean"
+                        },
+                        "enable_digital_authorisation": {
+                          "type": "boolean"
+                        },
+                        "is_taxable_order": {
+                          "type": "boolean"
+                        },
+                        "customer_search_by_vehicle": {
+                          "type": "boolean"
+                        },
+                        "vehicle_search_by_customer": {
+                          "type": "boolean"
+                        },
+                        "odometer_in_check_in": {
+                          "type": "boolean"
+                        },
+                        "odometer_in_check_out": {
+                          "type": "boolean"
+                        },
+                        "customer_signature_in_check_in": {
+                          "type": "boolean"
+                        },
+                        "customer_signature_in_check_out": {
+                          "type": "boolean"
+                        },
+                        "set_packaged_pricing": {
+                          "type": "boolean"
+                        },
+                        "show_as_lump_sum": {
+                          "type": "boolean"
+                        },
+                        "mark_as_recommended": {
+                          "type": "boolean"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Sales tax and discount settings updated successfully.",
+                  "data": {
+                    "id": 1,
+                    "sell_rates_tax_inclusive": "Tax Exclusive",
+                    "give_discounts": "transaction_level",
+                    "purchase_rates_tax_inclusive": "Tax Inclusive",
+                    "receive_discounts": "no",
+                    "enable_parts_issuing": false,
+                    "enable_digital_authorisation": false,
+                    "is_taxable_order": false,
+                    "customer_search_by_vehicle": false,
+                    "vehicle_search_by_customer": false,
+                    "odometer_in_check_in": false,
+                    "odometer_in_check_out": false,
+                    "customer_signature_in_check_in": false,
+                    "customer_signature_in_check_out": false,
+                    "set_packaged_pricing": false,
+                    "show_as_lump_sum": false,
+                    "mark_as_recommended": false,
+                    "created_at": "2026-03-30T16:00:00.000000Z",
+                    "updated_at": "2026-03-30T16:05:00.000000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configurations/purchase_tax_discount": {
+      "put": {
+        "tags": [
+          "Configurations"
+        ],
+        "summary": "Update Purchase Tax Discount",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purchase_rates_tax_inclusive": {
+                    "type": "string"
+                  },
+                  "receive_discounts": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "purchase_rates_tax_inclusive": "Tax Exclusive",
+                "receive_discounts": "line_item_level"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "sell_rates_tax_inclusive": {
+                          "type": "string"
+                        },
+                        "give_discounts": {
+                          "type": "string"
+                        },
+                        "purchase_rates_tax_inclusive": {
+                          "type": "string"
+                        },
+                        "receive_discounts": {
+                          "type": "string"
+                        },
+                        "enable_parts_issuing": {
+                          "type": "boolean"
+                        },
+                        "enable_digital_authorisation": {
+                          "type": "boolean"
+                        },
+                        "is_taxable_order": {
+                          "type": "boolean"
+                        },
+                        "customer_search_by_vehicle": {
+                          "type": "boolean"
+                        },
+                        "vehicle_search_by_customer": {
+                          "type": "boolean"
+                        },
+                        "odometer_in_check_in": {
+                          "type": "boolean"
+                        },
+                        "odometer_in_check_out": {
+                          "type": "boolean"
+                        },
+                        "customer_signature_in_check_in": {
+                          "type": "boolean"
+                        },
+                        "customer_signature_in_check_out": {
+                          "type": "boolean"
+                        },
+                        "set_packaged_pricing": {
+                          "type": "boolean"
+                        },
+                        "show_as_lump_sum": {
+                          "type": "boolean"
+                        },
+                        "mark_as_recommended": {
+                          "type": "boolean"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Purchase tax and discount settings updated successfully.",
+                  "data": {
+                    "id": 1,
+                    "sell_rates_tax_inclusive": "Tax Inclusive",
+                    "give_discounts": "no",
+                    "purchase_rates_tax_inclusive": "Tax Exclusive",
+                    "receive_discounts": "line_item_level",
+                    "enable_parts_issuing": false,
+                    "enable_digital_authorisation": false,
+                    "is_taxable_order": false,
+                    "customer_search_by_vehicle": false,
+                    "vehicle_search_by_customer": false,
+                    "odometer_in_check_in": false,
+                    "odometer_in_check_out": false,
+                    "customer_signature_in_check_in": false,
+                    "customer_signature_in_check_out": false,
+                    "set_packaged_pricing": false,
+                    "show_as_lump_sum": false,
+                    "mark_as_recommended": false,
+                    "created_at": "2026-03-30T16:00:00.000000Z",
+                    "updated_at": "2026-03-30T16:10:00.000000Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configurations/general_preferences": {
+      "put": {
+        "tags": [
+          "Configurations"
+        ],
+        "summary": "Update General Preferences",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enable_parts_issuing": {
+                    "type": "boolean"
+                  },
+                  "enable_digital_authorisation": {
+                    "type": "boolean"
+                  },
+                  "is_taxable_order": {
+                    "type": "boolean"
+                  },
+                  "customer_search_by_vehicle": {
+                    "type": "boolean"
+                  },
+                  "vehicle_search_by_customer": {
+                    "type": "boolean"
+                  },
+                  "odometer_in_check_in": {
+                    "type": "boolean"
+                  },
+                  "odometer_in_check_out": {
+                    "type": "boolean"
+                  },
+                  "customer_signature_in_check_in": {
+                    "type": "boolean"
+                  },
+                  "customer_signature_in_check_out": {
+                    "type": "boolean"
+                  },
+                  "set_packaged_pricing": {
+                    "type": "boolean"
+                  },
+                  "show_as_lump_sum": {
+                    "type": "boolean"
+                  },
+                  "mark_as_recommended": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "enable_parts_issuing": true,
+                "enable_digital_authorisation": true,
+                "is_taxable_order": true,
+                "customer_search_by_vehicle": true,
+                "vehicle_search_by_customer": false,
+                "odometer_in_check_in": true,
+                "odometer_in_check_out": true,
+                "customer_signature_in_check_in": true,
+                "customer_signature_in_check_out": false,
+                "set_packaged_pricing": true,
+                "show_as_lump_sum": false,
+                "mark_as_recommended": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "sell_rates_tax_inclusive": {
+                          "type": "string"
+                        },
+                        "give_discounts": {
+                          "type": "string"
+                        },
+                        "purchase_rates_tax_inclusive": {
+                          "type": "string"
+                        },
+                        "receive_discounts": {
+                          "type": "string"
+                        },
+                        "enable_parts_issuing": {
+                          "type": "boolean"
+                        },
+                        "enable_digital_authorisation": {
+                          "type": "boolean"
+                        },
+                        "is_taxable_order": {
+                          "type": "boolean"
+                        },
+                        "customer_search_by_vehicle": {
+                          "type": "boolean"
+                        },
+                        "vehicle_search_by_customer": {
+                          "type": "boolean"
+                        },
+                        "odometer_in_check_in": {
+                          "type": "boolean"
+                        },
+                        "odometer_in_check_out": {
+                          "type": "boolean"
+                        },
+                        "customer_signature_in_check_in": {
+                          "type": "boolean"
+                        },
+                        "customer_signature_in_check_out": {
+                          "type": "boolean"
+                        },
+                        "set_packaged_pricing": {
+                          "type": "boolean"
+                        },
+                        "show_as_lump_sum": {
+                          "type": "boolean"
+                        },
+                        "mark_as_recommended": {
+                          "type": "boolean"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "message": "General preferences updated successfully.",
+                  "data": {
+                    "id": 1,
+                    "sell_rates_tax_inclusive": "Tax Inclusive",
+                    "give_discounts": "no",
+                    "purchase_rates_tax_inclusive": "Tax Inclusive",
+                    "receive_discounts": "no",
+                    "enable_parts_issuing": true,
+                    "enable_digital_authorisation": true,
+                    "is_taxable_order": true,
+                    "customer_search_by_vehicle": true,
+                    "vehicle_search_by_customer": false,
+                    "odometer_in_check_in": true,
+                    "odometer_in_check_out": true,
+                    "customer_signature_in_check_in": true,
+                    "customer_signature_in_check_out": false,
+                    "set_packaged_pricing": true,
+                    "show_as_lump_sum": false,
+                    "mark_as_recommended": true,
+                    "created_at": "2026-03-30T16:00:00.000000Z",
+                    "updated_at": "2026-03-30T16:15:00.000000Z"
                   }
                 }
               }

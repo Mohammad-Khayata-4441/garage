@@ -2,6 +2,7 @@
 
 import { ResourcePage } from "@/shared/data-view/resource-page"
 import { ColumnHeader } from "@/shared/data-view/table-view"
+import FormDialog from "@/shared/components/form-dialog"
 import { ShopTypeForm } from "@/modules/settings/shop-type/shop-type-form"
 import { SHOP_TYPE_ROUTES } from "@garage/api"
 import type { ShopTypesClient } from "@garage/api"
@@ -11,9 +12,21 @@ export default function ShopTypesPage() {
     return (
         <ResourcePage<ShopTypesClient>
             pageTitle="Shop Types"
-            title="Shop Type"
             routeKey={SHOP_TYPE_ROUTES.INDEX}
             getClient={(api) => api.shopTypes}
+            headerProps={({ selectedItem, invalidateQuery }) => ({
+                actions: (
+                    <FormDialog title="Shop Type">
+                        {(resourceId) => (
+                            <ShopTypeForm
+                                resourceId={resourceId}
+                                initialData={selectedItem}
+                                onSuccess={invalidateQuery}
+                            />
+                        )}
+                    </FormDialog>
+                ),
+            })}
             columns={({ actionsColumn }) => [
                 {
                     accessorKey: "title",
@@ -42,13 +55,6 @@ export default function ShopTypesPage() {
                 },
                 actionsColumn(),
             ]}
-            renderForm={({ resourceId, initialData, onSuccess }) => (
-                <ShopTypeForm
-                    resourceId={resourceId}
-                    initialData={initialData}
-                    onSuccess={onSuccess}
-                />
-            )}
         />
     )
 }

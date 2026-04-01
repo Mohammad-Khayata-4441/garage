@@ -32,8 +32,10 @@ export function DashboardLayout({
     <TooltipProvider>
       <SidebarProvider defaultOpen={defaultOpen}>
         <AppSidebar navGroups={navGroups} logo={logo} />
-        <SidebarInset>  
-          {children}
+        <SidebarInset>
+          <div>
+            {children}
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

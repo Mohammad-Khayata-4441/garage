@@ -30,6 +30,9 @@ export const vehicleFormSchema = z.object({
 
     // ── Notes ──
     note: z.string().optional(),
+
+    // ── Image ──
+    image: z.any().optional(),
 })
 
 export type VehicleFormValues = z.infer<typeof vehicleFormSchema>

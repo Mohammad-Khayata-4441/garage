@@ -1,4 +1,5 @@
 import type { ColumnDef, SortingState } from "@tanstack/react-table"
+import type { ReactNode } from "react"
 
 export type DataViewPaginationState = {
     page: number
@@ -18,6 +19,13 @@ export type DataViewChangeEvent =
     | { type: "pagination"; pagination: DataViewPaginationState }
     | { type: "sorting"; sorting: DataViewSorting }
 
+export type DataViewSlots = {
+    actions?: ReactNode
+    extraHeader?: ReactNode
+    extraBody?: ReactNode
+    footer?: ReactNode
+}
+
 export type DataViewProps<TData> = {
     columns: ColumnDef<TData, any>[]
     data: TData[]
@@ -25,4 +33,6 @@ export type DataViewProps<TData> = {
     sorting?: DataViewSorting
     onChange: (event: DataViewChangeEvent) => void
     isLoading?: boolean
+    onRowClick?: (row: TData) => void
+    slots?: DataViewSlots
 }

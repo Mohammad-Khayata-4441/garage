@@ -10,5 +10,7 @@ export type {
 export type {
     ResourceFormProps,
     ResourcePageColumnHelpers,
+    ResourcePageHeaderHelpers,
+    ResourcePageContext,
     ResourcePageProps,
 } from "./resource-page"

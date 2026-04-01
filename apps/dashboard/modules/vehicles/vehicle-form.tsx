@@ -10,6 +10,7 @@ import {
     RhfTextField,
     RhfTextareaField,
     RhfAsyncSelectField,
+    RhfImageField,
 } from "@/shared/components/form"
 import { ShopTypeInlineForm } from "./inline-forms/shop-type-inline-form"
 import { BodyTypeInlineForm } from "./inline-forms/body-type-inline-form"
@@ -52,6 +53,7 @@ const DEFAULT_VALUES: VehicleFormValues = {
     mileage: "",
     owners_number: "",
     note: "",
+    image: null,
 }
 
 // ── Mapping helpers ──
@@ -83,10 +85,11 @@ function mapToFormValues(data: unknown): VehicleFormValues {
         mileage: d.mileage || "",
         owners_number: d.owners_number || "",
         note: d.note || "",
+        image: null,
     }
 }
 
-function mapCreatePayload(values: VehicleFormValues) {
+function mapToPayload(values: VehicleFormValues) {
     return {
         shop_type_id: toId(values.shop_type),
         vehicle_body_type_id: toId(values.vehicle_body_type),
@@ -104,13 +107,7 @@ function mapCreatePayload(values: VehicleFormValues) {
         mileage: values.mileage || undefined,
         owners_number: values.owners_number || undefined,
         note: values.note || undefined,
-    }
-}
-
-function mapUpdatePayload(values: VehicleFormValues) {
-    return {
-        mileage: values.mileage || undefined,
-        license_plate: values.license_plate || undefined,
+        image: values.image instanceof File ? values.image : undefined,
     }
 }
 
@@ -129,9 +126,10 @@ export function VehicleForm({ resourceId, initialData, onSuccess }: VehicleFormP
 
     const { mutate, error, isPending } = useFormMutation(form, {
         mutationFn: (values: VehicleFormValues) => {
+            const payload = mapToPayload(values)
             const promise = isEditing && resourceId
-                ? api.vehicles.update(resourceId, mapUpdatePayload(values))
-                : api.vehicles.create(mapCreatePayload(values))
+                ? api.vehicles.update(resourceId, payload)
+                : api.vehicles.create(payload)
             toast.promise(promise, {
                 loading: isEditing ? "Updating vehicle..." : "Creating vehicle...",
                 success: isEditing ? "Vehicle updated successfully" : "Vehicle created successfully",
@@ -158,102 +156,97 @@ export function VehicleForm({ resourceId, initialData, onSuccess }: VehicleFormP
             )}
 
             <FieldGroup>
-                {!isEditing && (
-                    <>
-                        {/* Vehicle identity */}
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                            <RhfTextField name="make" label="Make" placeholder="e.g. Toyota" required />
-                            <RhfTextField name="model" label="Model" placeholder="e.g. Camry" required />
-                            <RhfTextField name="year" label="Year" placeholder="e.g. 2024" required />
-                        </div>
+                {/* Vehicle identity */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <RhfTextField name="make" label="Make" placeholder="e.g. Toyota" required />
+                    <RhfTextField name="model" label="Model" placeholder="e.g. Camry" required />
+                    <RhfTextField name="year" label="Year" placeholder="e.g. 2024" required />
+                </div>
 
-                        <RhfTextField name="sub_model" label="Sub Model" placeholder="e.g. LE" />
+                <RhfTextField name="sub_model" label="Sub Model" placeholder="e.g. LE" />
 
-                        {/* Associations */}
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <RhfAsyncSelectField
-                                name="shop_type"
-                                label="Shop Type"
-                                placeholder="Select shop type"
-                                queryKey={["shop-types"]}
-                                listFn={() => api.shopTypes.list()}
-                                mapOption={mapLookupOption}
-                                createForm={(props) => <ShopTypeInlineForm {...props} />}
-                                createLabel="Shop Type"
-                                {...STORE_OBJECT}
-                            />
-                            <RhfAsyncSelectField
-                                name="vehicle_body_type"
-                                label="Body Type"
-                                placeholder="Select body type"
-                                queryKey={["vehicle-body-types"]}
-                                listFn={() => api.vehicleAttributes.listBodyTypes()}
-                                mapOption={mapLookupOption}
-                                createForm={(props) => <BodyTypeInlineForm {...props} />}
-                                createLabel="Body Type"
-                                {...STORE_OBJECT}
-                            />
-                        </div>
+                {/* Associations */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <RhfAsyncSelectField
+                        name="shop_type"
+                        label="Shop Type"
+                        placeholder="Select shop type"
+                        queryKey={["shop-types"]}
+                        listFn={() => api.shopTypes.list()}
+                        mapOption={mapLookupOption}
+                        createForm={(props) => <ShopTypeInlineForm {...props} />}
+                        createLabel="Shop Type"
+                        {...STORE_OBJECT}
+                    />
+                    <RhfAsyncSelectField
+                        name="vehicle_body_type"
+                        label="Body Type"
+                        placeholder="Select body type"
+                        queryKey={["vehicle-body-types"]}
+                        listFn={() => api.vehicleAttributes.listBodyTypes()}
+                        mapOption={mapLookupOption}
+                        createForm={(props) => <BodyTypeInlineForm {...props} />}
+                        createLabel="Body Type"
+                        {...STORE_OBJECT}
+                    />
+                </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <RhfAsyncSelectField
-                                name="vehicle_fuel_type"
-                                label="Fuel Type"
-                                placeholder="Select fuel type"
-                                queryKey={["vehicle-fuel-types"]}
-                                listFn={() => api.vehicleAttributes.listFuelTypes()}
-                                mapOption={mapLookupOption}
-                                createForm={(props) => <FuelTypeInlineForm {...props} />}
-                                createLabel="Fuel Type"
-                                {...STORE_OBJECT}
-                            />
-                            <RhfAsyncSelectField
-                                name="vehicle_transmission"
-                                label="Transmission"
-                                placeholder="Select transmission"
-                                queryKey={["vehicle-transmissions"]}
-                                listFn={() => api.vehicleAttributes.listTransmissions()}
-                                mapOption={mapLookupOption}
-                                createForm={(props) => <TransmissionInlineForm {...props} />}
-                                createLabel="Transmission"
-                                {...STORE_OBJECT}
-                            />
-                        </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <RhfAsyncSelectField
+                        name="vehicle_fuel_type"
+                        label="Fuel Type"
+                        placeholder="Select fuel type"
+                        queryKey={["vehicle-fuel-types"]}
+                        listFn={() => api.vehicleAttributes.listFuelTypes()}
+                        mapOption={mapLookupOption}
+                        createForm={(props) => <FuelTypeInlineForm {...props} />}
+                        createLabel="Fuel Type"
+                        {...STORE_OBJECT}
+                    />
+                    <RhfAsyncSelectField
+                        name="vehicle_transmission"
+                        label="Transmission"
+                        placeholder="Select transmission"
+                        queryKey={["vehicle-transmissions"]}
+                        listFn={() => api.vehicleAttributes.listTransmissions()}
+                        mapOption={mapLookupOption}
+                        createForm={(props) => <TransmissionInlineForm {...props} />}
+                        createLabel="Transmission"
+                        {...STORE_OBJECT}
+                    />
+                </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <RhfAsyncSelectField
-                                name="vehicle_color"
-                                label="Color"
-                                placeholder="Select color"
-                                queryKey={["vehicle-colors"]}
-                                listFn={() => api.vehicleAttributes.listColors()}
-                                mapOption={mapLookupOption}
-                                createForm={(props) => <ColorInlineForm {...props} />}
-                                createLabel="Color"
-                                {...STORE_OBJECT}
-                            />
-                            <RhfTextField name="vin_number" label="VIN Number" placeholder="e.g. 1HGBH41JXMN109186" />
-                        </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <RhfAsyncSelectField
+                        name="vehicle_color"
+                        label="Color"
+                        placeholder="Select color"
+                        queryKey={["vehicle-colors"]}
+                        listFn={() => api.vehicleAttributes.listColors()}
+                        mapOption={mapLookupOption}
+                        createForm={(props) => <ColorInlineForm {...props} />}
+                        createLabel="Color"
+                        {...STORE_OBJECT}
+                    />
+                    <RhfTextField name="vin_number" label="VIN Number" placeholder="e.g. 1HGBH41JXMN109186" />
+                </div>
 
-                        {/* Technical specs */}
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <RhfTextField name="engine_size" label="Engine Size" placeholder="e.g. 2.5L" />
-                            <RhfTextField name="drivetrain" label="Drivetrain" placeholder="e.g. FWD" />
-                        </div>
+                {/* Technical specs */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <RhfTextField name="engine_size" label="Engine Size" placeholder="e.g. 2.5L" />
+                    <RhfTextField name="drivetrain" label="Drivetrain" placeholder="e.g. FWD" />
+                </div>
 
-                        <RhfTextField name="owners_number" label="Number of Owners" placeholder="e.g. 1" />
-                    </>
-                )}
+                <RhfTextField name="owners_number" label="Number of Owners" placeholder="e.g. 1" />
 
-                {/* Editable in both create and update */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <RhfTextField name="license_plate" label="License Plate" placeholder="e.g. ABC-123" />
                     <RhfTextField name="mileage" label="Mileage" placeholder="e.g. 10000" />
                 </div>
 
-                {!isEditing && (
-                    <RhfTextareaField name="note" label="Notes" rows={3} />
-                )}
+                <RhfImageField name="image" label="Image" />
+
+                <RhfTextareaField name="note" label="Notes" rows={3} />
 
                 <Button type="submit" variant="default" disabled={isPending}>
                     {isEditing ? <Save /> : <Plus />}

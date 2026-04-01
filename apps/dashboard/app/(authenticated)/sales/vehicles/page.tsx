@@ -1,21 +1,35 @@
 "use client"
 
+import { useRouter } from 'next/navigation'
 import { ResourcePage } from '@/shared/data-view/resource-page'
 import { ColumnHeader } from '@/shared/data-view/table-view'
+import FormDialog from '@/shared/components/form-dialog'
 import { VehicleForm } from '@/modules/vehicles/vehicle-form'
 import { VEHICLE_ROUTES } from '@garage/api'
 import type { VehiclesClient } from '@garage/api'
 import { CarIcon } from 'lucide-react'
 
 export default function VehiclesPage() {
+    const router = useRouter()
     return (
         <ResourcePage<VehiclesClient>
             pageTitle="Vehicles"
-            title="Vehicle"
             routeKey={VEHICLE_ROUTES.INDEX}
             getClient={(api) => api.vehicles}
-
-            
+            onRowClick={(row) => router.push(`/sales/vehicles/${(row as any).id}`)}
+            headerProps={({ selectedItem, invalidateQuery }) => ({
+                actions: (
+                    <FormDialog title="Vehicle">
+                        {(resourceId) => (
+                            <VehicleForm
+                                resourceId={resourceId}
+                                initialData={selectedItem}
+                                onSuccess={invalidateQuery}
+                            />
+                        )}
+                    </FormDialog>
+                ),
+            })}
             columns={({ actionsColumn }) => [
                 {
                     accessorKey: "name",
@@ -86,13 +100,6 @@ export default function VehiclesPage() {
                 },
                 actionsColumn(),
             ]}
-            renderForm={({ resourceId, initialData, onSuccess }) => (
-                <VehicleForm
-                    resourceId={resourceId}
-                    initialData={initialData}
-                    onSuccess={onSuccess}
-                />
-            )}
         />
     )
 }

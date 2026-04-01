@@ -27,6 +27,10 @@ import { TasksClient } from "./clients/tasks"
 import { AppointmentsClient } from "./clients/appointments"
 import { ShopTimingsClient } from "./clients/shop-timings"
 import { ShopCalendarsClient } from "./clients/shop-calendars"
+import { HolidayYearsClient } from "./clients/holiday-years"
+import { TaxesClient } from "./clients/taxes"
+import { InvoicesClient } from "./clients/invoices"
+import { HomeClient } from "./clients/home"
 
 export function createApi(options?: ApiClientOptions) {
     return {
@@ -58,6 +62,10 @@ export function createApi(options?: ApiClientOptions) {
         appointments: new AppointmentsClient(undefined, options),
         shopTimings: new ShopTimingsClient(undefined, options),
         shopCalendars: new ShopCalendarsClient(undefined, options),
+        holidayYears: new HolidayYearsClient(undefined, options),
+        taxes: new TaxesClient(undefined, options),
+        invoices: new InvoicesClient(undefined, options),
+        home: new HomeClient(undefined, options),
     }
 }
 

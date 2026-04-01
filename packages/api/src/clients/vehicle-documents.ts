@@ -34,16 +34,36 @@ export class VehicleDocumentsClient extends ApiClient {
     }
 
     // ── Vehicle Documents ──
-    async listDocuments(query?: ApiListQueryParams) {
+    async listDocuments(query?: ApiListQueryParams & { vehicle_id?: string | number }) {
         return this.get(VEHICLE_DOCUMENT_ROUTES.DOCUMENTS, query ? { query } as never : undefined)
     }
 
-    async createDocument(payload: ApiRequestBody<typeof VEHICLE_DOCUMENT_ROUTES.DOCUMENTS, "post">) {
-        return this.post(VEHICLE_DOCUMENT_ROUTES.DOCUMENTS, payload)
+    async createDocument(payload: Record<string, any>) {
+        const fd = new FormData()
+        for (const [key, value] of Object.entries(payload)) {
+            if (value == null) continue
+            if (value instanceof File) {
+                fd.append(key, value)
+            } else {
+                fd.append(key, String(value))
+            }
+        }
+        return this.postFormData(VEHICLE_DOCUMENT_ROUTES.DOCUMENTS, fd)
     }
 
-    async updateDocument(id: string, payload: ApiRequestBody<typeof VEHICLE_DOCUMENT_ROUTES.DOCUMENT_BY_ID, "put">) {
-        return this.put(VEHICLE_DOCUMENT_ROUTES.DOCUMENT_BY_ID, payload, { params: { id } })
+    async updateDocument(id: string, payload: Record<string, any>) {
+        const fd = new FormData()
+        for (const [key, value] of Object.entries(payload)) {
+            if (value == null) continue
+            if (value instanceof File) {
+                fd.append(key, value)
+            } else {
+                fd.append(key, String(value))
+            }
+        }
+        fd.append("_method", "PUT")
+        const url = VEHICLE_DOCUMENT_ROUTES.DOCUMENT_BY_ID.replace("{id}", id)
+        return this.postFormData(url, fd)
     }
 
     async destroyDocument(id: string) {
@@ -51,7 +71,7 @@ export class VehicleDocumentsClient extends ApiClient {
     }
 
     // ── Mileage ──
-    async listMileage(query?: ApiListQueryParams) {
+    async listMileage(query?: ApiListQueryParams & { vehicle_id?: string | number }) {
         return this.get(VEHICLE_DOCUMENT_ROUTES.MILEAGE, query ? { query } as never : undefined)
     }
 

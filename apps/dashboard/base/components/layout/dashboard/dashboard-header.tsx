@@ -39,7 +39,7 @@ import {
 } from "@/shared/components/ui/dropdown-menu"
 import { Separator } from "@/shared/components/ui/separator"
 
-type DashboardHeaderProps = {
+export type DashboardHeaderProps = {
   user?: UserInfo
   actions?: React.ReactNode
   className?: string

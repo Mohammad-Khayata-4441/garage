@@ -2,6 +2,7 @@
 
 import { ResourcePage } from "@/shared/data-view/resource-page"
 import { ColumnHeader } from "@/shared/data-view/table-view"
+import FormDialog from "@/shared/components/form-dialog"
 import { ShopCalendarForm } from "@/modules/shop-calendars/shop-calendar-form"
 import { SHOP_CALENDAR_ROUTES } from "@garage/api"
 import type { ShopCalendarsClient } from "@garage/api"
@@ -11,9 +12,21 @@ export default function ShopCalendarsPage() {
     return (
         <ResourcePage<ShopCalendarsClient>
             pageTitle="Shop Calendars"
-            title="Shop Calendar"
             routeKey={SHOP_CALENDAR_ROUTES.INDEX}
             getClient={(api) => api.shopCalendars}
+            headerProps={({ selectedItem, invalidateQuery }) => ({
+                actions: (
+                    <FormDialog title="Shop Calendar">
+                        {(resourceId) => (
+                            <ShopCalendarForm
+                                resourceId={resourceId}
+                                initialData={selectedItem}
+                                onSuccess={invalidateQuery}
+                            />
+                        )}
+                    </FormDialog>
+                ),
+            })}
             columns={({ actionsColumn }) => [
                 {
                     accessorKey: "title",
@@ -38,13 +51,6 @@ export default function ShopCalendarsPage() {
                 },
                 actionsColumn({ onEdit: undefined }),
             ]}
-            renderForm={({ resourceId, initialData, onSuccess }) => (
-                <ShopCalendarForm
-                    resourceId={resourceId}
-                    initialData={initialData}
-                    onSuccess={onSuccess}
-                />
-            )}
         />
     )
 }

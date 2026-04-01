@@ -3,6 +3,8 @@ import type { ApiPath, ApiRequestBody } from "../infra/types"
 import type { ApiListQueryParams } from "../contracts/types"
 
 export const EXPENSE_ROUTES = {
+    INDEX: "/api/expenses",
+    BY_ID: "/api/expenses/{id}",
     ITEMS: "/api/expense-items",
     ITEM_BY_ID: "/api/expense-items/{id}",
     TOGGLE_ITEM_STATUS: "/api/toggle-expense-item-status",
@@ -70,5 +72,22 @@ export class ExpensesClient extends ApiClient {
 
     async destroyExpense(id: string) {
         return this.delete(EXPENSE_ROUTES.EXPENSE_BY_ID, { params: { id } })
+    }
+
+    // ── Standard CRUD aliases (for ResourcePage compatibility) ──
+    async list(query?: ApiListQueryParams) {
+        return this.listExpenses(query)
+    }
+
+    async create(payload: ApiRequestBody<typeof EXPENSE_ROUTES.EXPENSES, "post">) {
+        return this.createExpense(payload)
+    }
+
+    async update(id: string, payload: ApiRequestBody<typeof EXPENSE_ROUTES.EXPENSE_BY_ID, "put">) {
+        return this.updateExpense(id, payload)
+    }
+
+    async destroy(id: string) {
+        return this.destroyExpense(id)
     }
 }

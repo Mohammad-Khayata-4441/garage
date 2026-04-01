@@ -14,21 +14,24 @@ type UseDataTableQueryOptions<C extends DataTableClient> = {
     queryKey: string[]
     client: C
     queryOptions?: Omit<UseQueryOptions<CrudListResponse<C>>, "queryKey" | "queryFn">
+    extraParams?: Record<string, unknown>
 }
 
 export function useDataTableQuery<C extends DataTableClient>({
     queryKey,
     client,
     queryOptions,
+    extraParams,
 }: UseDataTableQueryOptions<C>) {
     const [params, setParams] = useQueryStates(dataTableSearchParams)
-    const _queryKey = [...queryKey, params]
+    const _queryKey = [...queryKey, params, ...(extraParams ? [extraParams] : [])]
     const query = useQuery<CrudListResponse<C>>({
         queryKey: _queryKey,
         queryFn: () => {
             const apiParams: Record<string, unknown> = {
                 page: params.page,
                 per_page: params.per_page,
+                ...extraParams,
             }
             if (params.sort_by) apiParams.sort_by = params.sort_by
             if (params.sort_order) apiParams.sort_order = params.sort_order

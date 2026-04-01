@@ -11,6 +11,7 @@ export type {
     DataViewSorting,
     DataViewState,
     DataViewChangeEvent,
+    DataViewSlots,
 } from "./types"
 export type { DataTableSearchParams } from "./search-params"
 export type { ActionsColumnOptions } from "./actions-column"

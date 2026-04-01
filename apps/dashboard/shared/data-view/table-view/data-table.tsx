@@ -10,6 +10,7 @@ import {
     Table,
     TableHeader,
     TableBody,
+    TableFooter,
     TableHead,
     TableRow,
     TableCell,
@@ -26,6 +27,8 @@ export function DataTable<TData>({
     sorting = [],
     onChange,
     isLoading = false,
+    onRowClick,
+    slots,
 }: DataViewProps<TData>) {
     const table = useReactTable({
         data,
@@ -67,9 +70,12 @@ export function DataTable<TData>({
             onChange={onChange}
             isLoading={isLoading}
         >
-            <div data-slot="data-view" className="flex flex-col gap-4">
-                <div className="rounded-md border">
-                    <Table>
+            <div data-slot="data-view" className="flex flex-col gap-2">
+                {slots?.actions && (
+                    <div data-slot="data-view-actions">{slots.actions}</div>
+                )}
+                <div className="rounded-md border overflow-auto">
+                    <Table className="w-full">
                         <TableHeader>
                             {table.getHeaderGroups().map((headerGroup) => (
                                 <TableRow key={headerGroup.id}>
@@ -85,6 +91,7 @@ export function DataTable<TData>({
                                     ))}
                                 </TableRow>
                             ))}
+                            {slots?.extraHeader}
                         </TableHeader>
                         <TableBody>
                             {isLoading ? (
@@ -99,7 +106,12 @@ export function DataTable<TData>({
                                 ))
                             ) : table.getRowModel().rows.length ? (
                                 table.getRowModel().rows.map((row) => (
-                                    <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                                    <TableRow
+                                        key={row.id}
+                                        data-state={row.getIsSelected() && "selected"}
+                                        className={onRowClick ? "cursor-pointer" : undefined}
+                                        onClick={() => onRowClick?.(row.original)}
+                                    >
                                         {row.getVisibleCells().map((cell) => (
                                             <TableCell key={cell.id}>
                                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -117,7 +129,11 @@ export function DataTable<TData>({
                                     </TableCell>
                                 </TableRow>
                             )}
+                            {slots?.extraBody}
                         </TableBody>
+                        {slots?.footer && (
+                            <TableFooter>{slots.footer}</TableFooter>
+                        )}
                     </Table>
                 </div>
                 <DataViewPagination table={table} />

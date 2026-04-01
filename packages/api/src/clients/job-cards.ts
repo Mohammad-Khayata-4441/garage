@@ -28,6 +28,11 @@ export class JobCardsClient extends ApiClient {
         return this.get(JOB_CARD_ROUTES.INDEX, query ? { query } as never : undefined)
     }
 
+    async show(id: string) {
+        const res = await this.get(JOB_CARD_ROUTES.INDEX, { params: { id }, query: { id } } as never)
+        return { ...res, data: res.data?.[0] ?? null, }
+    }
+
     async create(payload: ApiRequestBody<typeof JOB_CARD_ROUTES.INDEX, "post">) {
         return this.post(JOB_CARD_ROUTES.INDEX, payload)
     }
@@ -72,12 +77,16 @@ export class JobCardsClient extends ApiClient {
         return this.delete(JOB_CARD_ROUTES.DELETE_SHOP_RECOMMENDATION, { params: { id } })
     }
 
-    async addAttachment(id: string, payload: ApiRequestBody<typeof JOB_CARD_ROUTES.ADD_ATTACHMENT, "post">) {
-        return this.post(JOB_CARD_ROUTES.ADD_ATTACHMENT, payload, { params: { id } })
+    async addAttachment(id: string, files: File[]) {
+        const fd = new FormData()
+        for (const file of files) {
+            fd.append("attachments[]", file)
+        }
+        return this.postFormData(`/api/job-cards/${id}/add-attachment`, fd)
     }
 
-    async deleteAttachment(id: string, payload: ApiRequestBody<typeof JOB_CARD_ROUTES.DELETE_ATTACHMENT, "post">) {
-        return this.post(JOB_CARD_ROUTES.DELETE_ATTACHMENT, payload, { params: { id } })
+    async deleteAttachment(id: string, attachmentId: number) {
+        return this.post(JOB_CARD_ROUTES.DELETE_ATTACHMENT, { attachment_id: attachmentId } as never, { params: { id } })
     }
 
     async changeServiceWriter(id: string, payload: ApiRequestBody<typeof JOB_CARD_ROUTES.CHANGE_SERVICE_WRITER, "post">) {

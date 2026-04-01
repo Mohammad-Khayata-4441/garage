@@ -170,6 +170,534 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home Dashboard */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "filters": {
+                         *         "period": "this_month",
+                         *         "start_date": "2026-03-01",
+                         *         "end_date": "2026-03-30",
+                         *         "available_periods": [
+                         *           "today",
+                         *           "yesterday",
+                         *           "this_week",
+                         *           "this_month",
+                         *           "last_month",
+                         *           "last_3_months",
+                         *           "last_6_months",
+                         *           "last_year",
+                         *           "year_to_date",
+                         *           "all_time",
+                         *           "custom"
+                         *         ]
+                         *       },
+                         *       "financial_filters": {
+                         *         "period": "this_month",
+                         *         "start_date": "2026-03-01",
+                         *         "end_date": "2026-03-30",
+                         *         "available_periods": [
+                         *           "today",
+                         *           "yesterday",
+                         *           "this_week",
+                         *           "this_month",
+                         *           "last_month",
+                         *           "last_3_months",
+                         *           "last_6_months",
+                         *           "last_year",
+                         *           "year_to_date",
+                         *           "all_time",
+                         *           "custom"
+                         *         ]
+                         *       },
+                         *       "work_orders_filters": {
+                         *         "period": "this_month",
+                         *         "start_date": "2026-03-01",
+                         *         "end_date": "2026-03-30",
+                         *         "available_periods": [
+                         *           "today",
+                         *           "yesterday",
+                         *           "this_week",
+                         *           "this_month",
+                         *           "last_month",
+                         *           "last_3_months",
+                         *           "last_6_months",
+                         *           "last_year",
+                         *           "year_to_date",
+                         *           "all_time",
+                         *           "custom"
+                         *         ]
+                         *       },
+                         *       "appointments_filters": {
+                         *         "period": "this_month",
+                         *         "start_date": "2026-03-01",
+                         *         "end_date": "2026-03-30",
+                         *         "available_periods": [
+                         *           "today",
+                         *           "yesterday",
+                         *           "this_week",
+                         *           "this_month",
+                         *           "last_month",
+                         *           "last_3_months",
+                         *           "last_6_months",
+                         *           "last_year",
+                         *           "year_to_date",
+                         *           "all_time",
+                         *           "custom"
+                         *         ]
+                         *       },
+                         *       "sales_filters": {
+                         *         "period": "this_month",
+                         *         "start_date": "2026-03-01",
+                         *         "end_date": "2026-03-30",
+                         *         "available_periods": [
+                         *           "today",
+                         *           "yesterday",
+                         *           "this_week",
+                         *           "this_month",
+                         *           "last_month",
+                         *           "last_3_months",
+                         *           "last_6_months",
+                         *           "last_year",
+                         *           "year_to_date",
+                         *           "all_time",
+                         *           "custom"
+                         *         ]
+                         *       },
+                         *       "purchase_filters": {
+                         *         "period": "this_month",
+                         *         "start_date": "2026-03-01",
+                         *         "end_date": "2026-03-30",
+                         *         "available_periods": [
+                         *           "today",
+                         *           "yesterday",
+                         *           "this_week",
+                         *           "this_month",
+                         *           "last_month",
+                         *           "last_3_months",
+                         *           "last_6_months",
+                         *           "last_year",
+                         *           "year_to_date",
+                         *           "all_time",
+                         *           "custom"
+                         *         ]
+                         *       },
+                         *       "chart": {
+                         *         "currency": "AED",
+                         *         "series": [
+                         *           {
+                         *             "date": "2026-03-29",
+                         *             "income": 25000,
+                         *             "expense": 0
+                         *           },
+                         *           {
+                         *             "date": "2026-03-30",
+                         *             "income": 0,
+                         *             "expense": 0
+                         *           }
+                         *         ]
+                         *       },
+                         *       "totals": {
+                         *         "currency": "AED",
+                         *         "income": 25000,
+                         *         "expense": 0,
+                         *         "total_income_text": "AED 25,000.00",
+                         *         "total_expense_text": "AED 0.00"
+                         *       },
+                         *       "financial_summary": {
+                         *         "currency": "AED",
+                         *         "chart": [
+                         *           {
+                         *             "label": "Invoices",
+                         *             "count": 1,
+                         *             "amount": 25000
+                         *           },
+                         *           {
+                         *             "label": "Expenses",
+                         *             "count": 0,
+                         *             "amount": 0
+                         *           },
+                         *           {
+                         *             "label": "Bills",
+                         *             "count": 0,
+                         *             "amount": 0
+                         *           }
+                         *         ]
+                         *       },
+                         *       "work_orders_status": {
+                         *         "currency": "AED",
+                         *         "cards": [
+                         *           {
+                         *             "status": "draft",
+                         *             "label": "Draft",
+                         *             "count": 1,
+                         *             "orders_text": "1 Orders",
+                         *             "amount": 0,
+                         *             "amount_text": "AED 0.00"
+                         *           },
+                         *           {
+                         *             "status": "check_in",
+                         *             "label": "Check In",
+                         *             "count": 1,
+                         *             "orders_text": "1 Orders",
+                         *             "amount": 0,
+                         *             "amount_text": "AED 0.00"
+                         *           }
+                         *         ],
+                         *         "totals": {
+                         *           "orders": 2,
+                         *           "orders_text": "2 Orders",
+                         *           "amount": 0,
+                         *           "amount_text": "AED 0.00"
+                         *         }
+                         *       },
+                         *       "appointments_summary": {
+                         *         "totals": {
+                         *           "completed": {
+                         *             "count": 0,
+                         *             "text": "0 Appt."
+                         *           },
+                         *           "no_shows": {
+                         *             "count": 0,
+                         *             "text": "0 Appt."
+                         *           },
+                         *           "no_shows_rate": {
+                         *             "value": 0,
+                         *             "text": "0%"
+                         *           },
+                         *           "cancelled": {
+                         *             "count": 0,
+                         *             "text": "0 Appt."
+                         *           }
+                         *         }
+                         *       },
+                         *       "upcoming_appointments": {
+                         *         "selected_filter": "today",
+                         *         "pagination": {
+                         *           "current_page": 1,
+                         *           "last_page": 1,
+                         *           "per_page": 10,
+                         *           "total": 1,
+                         *           "from": 1,
+                         *           "to": 1,
+                         *           "filter": "today"
+                         *         },
+                         *         "today": {
+                         *           "count": 1,
+                         *           "text": "1 Appt.",
+                         *           "date": "2026-03-30",
+                         *           "details": [
+                         *             {
+                         *               "id": 1,
+                         *               "job_card_id": 1,
+                         *               "title": "Oil Change Appointment",
+                         *               "date": "2026-03-30",
+                         *               "from_time": "10:00:00",
+                         *               "to_time": "11:00:00",
+                         *               "customer_id": 1,
+                         *               "vehicle_id": 1,
+                         *               "service_writer_id": 1,
+                         *               "technician_id": 2,
+                         *               "department_id": 1,
+                         *               "status": "confirmed",
+                         *               "notes": "Customer requested quick service"
+                         *             }
+                         *           ]
+                         *         },
+                         *         "tomorrow": {
+                         *           "count": 0,
+                         *           "text": "0 Appt.",
+                         *           "date": "2026-03-31",
+                         *           "details": []
+                         *         },
+                         *         "this_week": {
+                         *           "count": 1,
+                         *           "text": "1 Appt.",
+                         *           "start_date": "2026-03-30",
+                         *           "end_date": "2026-04-05",
+                         *           "details": []
+                         *         },
+                         *         "next_week": {
+                         *           "count": 0,
+                         *           "text": "0 Appt.",
+                         *           "start_date": "2026-04-06",
+                         *           "end_date": "2026-04-12",
+                         *           "details": []
+                         *         }
+                         *       },
+                         *       "items_totals": {
+                         *         "parts": 10,
+                         *         "services": 8,
+                         *         "service_groups": 3,
+                         *         "total_items": 21
+                         *       },
+                         *       "customers_totals": {
+                         *         "individuals": 5,
+                         *         "companies": 2,
+                         *         "fleets": 1,
+                         *         "insurers": 1,
+                         *         "total_customers": 9
+                         *       },
+                         *       "body_types_vehicle_totals": [
+                         *         {
+                         *           "body_type_id": 1,
+                         *           "body_type": "Sedan",
+                         *           "vehicles_count": 4
+                         *         }
+                         *       ],
+                         *       "make_model_vehicle_totals": {
+                         *         "makes": [
+                         *           {
+                         *             "make": "Toyota",
+                         *             "vehicles_count": 3
+                         *           }
+                         *         ],
+                         *         "models": [
+                         *           {
+                         *             "make": "Toyota",
+                         *             "model": "Camry",
+                         *             "vehicles_count": 2
+                         *           }
+                         *         ]
+                         *       },
+                         *       "sales_totals": {
+                         *         "inspections": 2,
+                         *         "estimates": 1,
+                         *         "invoices": 1,
+                         *         "total_sales_documents": 4
+                         *       },
+                         *       "purchase_totals": {
+                         *         "purchase_orders": 1,
+                         *         "bills": 0,
+                         *         "expenses": 0,
+                         *         "total_purchase_documents": 1
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            filters?: {
+                                period?: string;
+                                start_date?: string;
+                                end_date?: string;
+                                available_periods?: string[];
+                            };
+                            financial_filters?: {
+                                period?: string;
+                                start_date?: string;
+                                end_date?: string;
+                                available_periods?: string[];
+                            };
+                            work_orders_filters?: {
+                                period?: string;
+                                start_date?: string;
+                                end_date?: string;
+                                available_periods?: string[];
+                            };
+                            appointments_filters?: {
+                                period?: string;
+                                start_date?: string;
+                                end_date?: string;
+                                available_periods?: string[];
+                            };
+                            sales_filters?: {
+                                period?: string;
+                                start_date?: string;
+                                end_date?: string;
+                                available_periods?: string[];
+                            };
+                            purchase_filters?: {
+                                period?: string;
+                                start_date?: string;
+                                end_date?: string;
+                                available_periods?: string[];
+                            };
+                            chart?: {
+                                currency?: string;
+                                series?: {
+                                    date?: string;
+                                    income?: number;
+                                    expense?: number;
+                                }[];
+                            };
+                            totals?: {
+                                currency?: string;
+                                income?: number;
+                                expense?: number;
+                                total_income_text?: string;
+                                total_expense_text?: string;
+                            };
+                            financial_summary?: {
+                                currency?: string;
+                                chart?: {
+                                    label?: string;
+                                    count?: number;
+                                    amount?: number;
+                                }[];
+                            };
+                            work_orders_status?: {
+                                currency?: string;
+                                cards?: {
+                                    status?: string;
+                                    label?: string;
+                                    count?: number;
+                                    orders_text?: string;
+                                    amount?: number;
+                                    amount_text?: string;
+                                }[];
+                                totals?: {
+                                    orders?: number;
+                                    orders_text?: string;
+                                    amount?: number;
+                                    amount_text?: string;
+                                };
+                            };
+                            appointments_summary?: {
+                                totals?: {
+                                    completed?: {
+                                        count?: number;
+                                        text?: string;
+                                    };
+                                    no_shows?: {
+                                        count?: number;
+                                        text?: string;
+                                    };
+                                    no_shows_rate?: {
+                                        value?: number;
+                                        text?: string;
+                                    };
+                                    cancelled?: {
+                                        count?: number;
+                                        text?: string;
+                                    };
+                                };
+                            };
+                            upcoming_appointments?: {
+                                selected_filter?: string;
+                                pagination?: {
+                                    current_page?: number;
+                                    last_page?: number;
+                                    per_page?: number;
+                                    total?: number;
+                                    from?: number;
+                                    to?: number;
+                                    filter?: string;
+                                };
+                                today?: {
+                                    count?: number;
+                                    text?: string;
+                                    date?: string;
+                                    details?: {
+                                        id?: number;
+                                        job_card_id?: number;
+                                        title?: string;
+                                        date?: string;
+                                        from_time?: string;
+                                        to_time?: string;
+                                        customer_id?: number;
+                                        vehicle_id?: number;
+                                        service_writer_id?: number;
+                                        technician_id?: number;
+                                        department_id?: number;
+                                        status?: string;
+                                        notes?: string;
+                                    }[];
+                                };
+                                tomorrow?: {
+                                    count?: number;
+                                    text?: string;
+                                    date?: string;
+                                    details?: unknown[];
+                                };
+                                this_week?: {
+                                    count?: number;
+                                    text?: string;
+                                    start_date?: string;
+                                    end_date?: string;
+                                    details?: unknown[];
+                                };
+                                next_week?: {
+                                    count?: number;
+                                    text?: string;
+                                    start_date?: string;
+                                    end_date?: string;
+                                    details?: unknown[];
+                                };
+                            };
+                            items_totals?: {
+                                parts?: number;
+                                services?: number;
+                                service_groups?: number;
+                                total_items?: number;
+                            };
+                            customers_totals?: {
+                                individuals?: number;
+                                companies?: number;
+                                fleets?: number;
+                                insurers?: number;
+                                total_customers?: number;
+                            };
+                            body_types_vehicle_totals?: {
+                                body_type_id?: number;
+                                body_type?: string;
+                                vehicles_count?: number;
+                            }[];
+                            make_model_vehicle_totals?: {
+                                makes?: {
+                                    make?: string;
+                                    vehicles_count?: number;
+                                }[];
+                                models?: {
+                                    make?: string;
+                                    model?: string;
+                                    vehicles_count?: number;
+                                }[];
+                            };
+                            sales_totals?: {
+                                inspections?: number;
+                                estimates?: number;
+                                invoices?: number;
+                                total_sales_documents?: number;
+                            };
+                            purchase_totals?: {
+                                purchase_orders?: number;
+                                bills?: number;
+                                expenses?: number;
+                                total_purchase_documents?: number;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/referral-sources": {
         parameters: {
             query?: never;
@@ -808,7 +1336,130 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Show */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": {
+                         *         "id": 1,
+                         *         "customer_type_id": 1,
+                         *         "salutation": "Mr",
+                         *         "first_name": "John",
+                         *         "last_name": "Doe",
+                         *         "company_name": "Doe Holdings",
+                         *         "email": "john@example.com",
+                         *         "phone": "0501234567",
+                         *         "alternate_phone": "0551234567",
+                         *         "opening_balance": 0,
+                         *         "credit_limit": 5000,
+                         *         "website": "https://example.com",
+                         *         "referral_source_id": 1,
+                         *         "payment_terms_id": 1,
+                         *         "address_line_1": "Street 10",
+                         *         "address_line_2": "Near Central Plaza",
+                         *         "country_id": 1,
+                         *         "state_id": 1,
+                         *         "city": "Dubai",
+                         *         "zip_code": "00000",
+                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "updated_at": "2026-03-23T12:00:00.000000Z",
+                         *         "customer_type": {
+                         *           "id": 1,
+                         *           "name": "Retail"
+                         *         },
+                         *         "referral_source": {
+                         *           "id": 1,
+                         *           "name": "Website"
+                         *         },
+                         *         "payment_term": {
+                         *           "id": 1,
+                         *           "title": "Net 30",
+                         *           "days": 30
+                         *         },
+                         *         "country": {
+                         *           "id": 1,
+                         *           "name": "United Arab Emirates",
+                         *           "code": "AE"
+                         *         },
+                         *         "state": {
+                         *           "id": 1,
+                         *           "name": "Dubai",
+                         *           "code": "DU"
+                         *         }
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            data?: {
+                                id?: number;
+                                customer_type_id?: number;
+                                salutation?: string;
+                                first_name?: string;
+                                last_name?: string;
+                                company_name?: string;
+                                email?: string;
+                                phone?: string;
+                                alternate_phone?: string;
+                                opening_balance?: number;
+                                credit_limit?: number;
+                                website?: string;
+                                referral_source_id?: number;
+                                payment_terms_id?: number;
+                                address_line_1?: string;
+                                address_line_2?: string;
+                                country_id?: number;
+                                state_id?: number;
+                                city?: string;
+                                zip_code?: string;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                                customer_type?: {
+                                    id?: number;
+                                    name?: string;
+                                };
+                                referral_source?: {
+                                    id?: number;
+                                    name?: string;
+                                };
+                                payment_term?: {
+                                    id?: number;
+                                    title?: string;
+                                    days?: number;
+                                };
+                                country?: {
+                                    id?: number;
+                                    name?: string;
+                                    code?: string;
+                                };
+                                state?: {
+                                    id?: number;
+                                    name?: string;
+                                    code?: string;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
         /** Update */
         put: {
             parameters: {
@@ -1097,6 +1748,251 @@ export interface paths {
                                         email?: string;
                                     };
                                 }[];
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/customers/{id}/add-note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Note */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    /**
+                     * @example {
+                     *       "note": "Customer prefers afternoon appointments."
+                     *     }
+                     */
+                    "application/json": {
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Customer note added successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "customer_id": 1,
+                         *         "note": "Customer prefers afternoon appointments.",
+                         *         "created_at": "2026-03-27T15:00:00.000000Z",
+                         *         "updated_at": "2026-03-27T15:00:00.000000Z"
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            data?: {
+                                id?: number;
+                                customer_id?: number;
+                                note?: string;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/customers/{id}/delete-note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Note */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    /**
+                     * @example {
+                     *       "note_id": 1
+                     *     }
+                     */
+                    "application/json": {
+                        note_id?: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Customer note deleted successfully."
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                        };
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/customers/{id}/update-permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Update Permissions */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    /**
+                     * @example {
+                     *       "can_view_customers": true,
+                     *       "can_create_customers": false,
+                     *       "can_update_customers": true,
+                     *       "can_delete_customers": false,
+                     *       "can_view_invoices": true,
+                     *       "can_create_invoices": false
+                     *     }
+                     */
+                    "application/json": {
+                        can_view_customers?: boolean;
+                        can_create_customers?: boolean;
+                        can_update_customers?: boolean;
+                        can_delete_customers?: boolean;
+                        can_view_invoices?: boolean;
+                        can_create_invoices?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Customer permissions updated successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "first_name": "John",
+                         *         "last_name": "Doe",
+                         *         "email": "john@example.com",
+                         *         "can_view_customers": true,
+                         *         "can_create_customers": false,
+                         *         "can_update_customers": true,
+                         *         "can_delete_customers": false,
+                         *         "can_view_invoices": true,
+                         *         "can_create_invoices": false,
+                         *         "updated_at": "2026-03-27T16:00:00.000000Z"
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            data?: {
+                                id?: number;
+                                first_name?: string;
+                                last_name?: string;
+                                email?: string;
+                                can_view_customers?: boolean;
+                                can_create_customers?: boolean;
+                                can_update_customers?: boolean;
+                                can_delete_customers?: boolean;
+                                can_view_invoices?: boolean;
+                                can_create_invoices?: boolean;
+                                /** Format: date-time */
+                                updated_at?: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Unprocessable Entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Validation failed.",
+                         *       "errors": {
+                         *         "permissions": [
+                         *           "At least one permission field (can_*) is required."
+                         *         ]
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            errors?: {
+                                permissions?: string[];
                             };
                         };
                     };
@@ -1549,7 +2445,7 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
+                         *         "title": "Black",
                          *         "created_at": "2026-03-23T12:00:00.000000Z",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
@@ -1559,7 +2455,7 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -1647,7 +2543,7 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
+                         *         "title": "Black",
                          *         "created_at": "2026-03-23T12:00:00.000000Z",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
@@ -1657,7 +2553,7 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -2571,7 +3467,7 @@ export interface paths {
                          *       "data": [
                          *         {
                          *           "id": 1,
-                         *           "name": "Sample Item",
+                         *           "title": "Automatic",
                          *           "created_at": "2026-03-23T12:00:00.000000Z",
                          *           "updated_at": "2026-03-23T12:00:00.000000Z"
                          *         }
@@ -2589,7 +3485,7 @@ export interface paths {
                         "application/json": {
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -2641,7 +3537,7 @@ export interface paths {
                          *       "message": "Created successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
+                         *         "title": "Automatic",
                          *         "created_at": "2026-03-23T12:00:00.000000Z",
                          *         "updated_at": "2026-03-23T12:00:00.000000Z"
                          *       }
@@ -2651,7 +3547,7 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -2710,7 +3606,7 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
+                         *         "title": "Automatic",
                          *         "created_at": "2026-03-23T12:00:00.000000Z",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
@@ -2720,7 +3616,7 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -2795,7 +3691,7 @@ export interface paths {
                          *       "data": [
                          *         {
                          *           "id": 1,
-                         *           "name": "Sample Item",
+                         *           "title": "Black",
                          *           "created_at": "2026-03-23T12:00:00.000000Z",
                          *           "updated_at": "2026-03-23T12:00:00.000000Z"
                          *         }
@@ -2813,7 +3709,7 @@ export interface paths {
                         "application/json": {
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -2865,7 +3761,7 @@ export interface paths {
                          *       "message": "Created successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
+                         *         "title": "Black",
                          *         "created_at": "2026-03-23T12:00:00.000000Z",
                          *         "updated_at": "2026-03-23T12:00:00.000000Z"
                          *       }
@@ -2875,7 +3771,7 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -2934,7 +3830,7 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
+                         *         "title": "Black",
                          *         "created_at": "2026-03-23T12:00:00.000000Z",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
@@ -2944,7 +3840,7 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -3019,9 +3915,26 @@ export interface paths {
                          *       "data": [
                          *         {
                          *           "id": 1,
-                         *           "name": "Sample Item",
+                         *           "title": "Job Card 001",
+                         *           "customer_id": 1,
+                         *           "vehicle_id": 1,
+                         *           "sales_person_id": 1,
+                         *           "status": "draft",
+                         *           "department_id": 1,
+                         *           "check_in_date": "2026-03-18",
+                         *           "km_in": 50000,
+                         *           "tax_inclusive": "Tax Inclusive",
+                         *           "discount_type": "no",
+                         *           "discount_at": "inclusive_of_tax",
                          *           "created_at": "2026-03-23T12:00:00.000000Z",
-                         *           "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *           "updated_at": "2026-03-23T12:00:00.000000Z",
+                         *           "labels": [],
+                         *           "documents": [],
+                         *           "purchase_orders_count": 0,
+                         *           "bills_count": 0,
+                         *           "expenses_count": 0,
+                         *           "tasks_count": 0,
+                         *           "appointments_count": 0
                          *         }
                          *       ],
                          *       "meta": {
@@ -3037,11 +3950,28 @@ export interface paths {
                         "application/json": {
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
+                                customer_id?: number;
+                                vehicle_id?: number;
+                                sales_person_id?: number;
+                                status?: string;
+                                department_id?: number;
+                                check_in_date?: string;
+                                km_in?: number;
+                                tax_inclusive?: string;
+                                discount_type?: string;
+                                discount_at?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
                                 updated_at?: string;
+                                labels?: unknown[];
+                                documents?: unknown[];
+                                purchase_orders_count?: number;
+                                bills_count?: number;
+                                expenses_count?: number;
+                                tasks_count?: number;
+                                appointments_count?: number;
                             }[];
                             meta?: {
                                 current_page?: number;
@@ -3241,7 +4171,136 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Show */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": {
+                         *         "id": 1,
+                         *         "shop_type_id": 1,
+                         *         "vehicle_body_type_id": 1,
+                         *         "vehicle_fuel_type_id": 1,
+                         *         "vehicle_transmission_id": 1,
+                         *         "vehicle_color_id": 1,
+                         *         "image": null,
+                         *         "image_url": null,
+                         *         "make": "Toyota",
+                         *         "model": "Camry",
+                         *         "year": "2024",
+                         *         "sub_model": "LE",
+                         *         "license_plate": "ABC-123",
+                         *         "vin_number": "1HGBH41JXMN109186",
+                         *         "engine_number": null,
+                         *         "engine_size": "2.5L",
+                         *         "drivetrain": "FWD",
+                         *         "reg_date": null,
+                         *         "mfg_date": null,
+                         *         "parked_at": null,
+                         *         "mileage": "10000",
+                         *         "owners_number": "1",
+                         *         "front_tire_size": null,
+                         *         "rear_tire_size": null,
+                         *         "note": "New vehicle",
+                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "updated_at": "2026-03-23T12:00:00.000000Z",
+                         *         "shop_type": {
+                         *           "id": 1,
+                         *           "title": "Main Workshop"
+                         *         },
+                         *         "vehicle_body_type": {
+                         *           "id": 1,
+                         *           "title": "Sedan"
+                         *         },
+                         *         "vehicle_fuel_type": {
+                         *           "id": 1,
+                         *           "title": "Petrol"
+                         *         },
+                         *         "vehicle_transmission": {
+                         *           "id": 1,
+                         *           "title": "Automatic"
+                         *         },
+                         *         "vehicle_color": {
+                         *           "id": 1,
+                         *           "title": "Red",
+                         *           "code": "RD"
+                         *         }
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            data?: {
+                                id?: number;
+                                shop_type_id?: number;
+                                vehicle_body_type_id?: number;
+                                vehicle_fuel_type_id?: number;
+                                vehicle_transmission_id?: number;
+                                vehicle_color_id?: number;
+                                image?: string | null;
+                                image_url?: string | null;
+                                make?: string;
+                                model?: string;
+                                year?: string;
+                                sub_model?: string;
+                                license_plate?: string;
+                                vin_number?: string;
+                                engine_number?: string | null;
+                                engine_size?: string;
+                                drivetrain?: string;
+                                reg_date?: string | null;
+                                mfg_date?: string | null;
+                                parked_at?: string | null;
+                                mileage?: string;
+                                owners_number?: string;
+                                front_tire_size?: string | null;
+                                rear_tire_size?: string | null;
+                                note?: string;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                                shop_type?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                vehicle_body_type?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                vehicle_fuel_type?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                vehicle_transmission?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                vehicle_color?: {
+                                    id?: number;
+                                    title?: string;
+                                    code?: string;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
         /** Update */
         put: {
             parameters: {
@@ -3257,12 +4316,14 @@ export interface paths {
                     /**
                      * @example {
                      *       "mileage": "12000",
-                     *       "license_plate": "ABC-123"
+                     *       "license_plate": "ABC-123",
+                     *       "drivetrain": "FWD"
                      *     }
                      */
                     "application/json": {
                         mileage?: string;
                         license_plate?: string;
+                        drivetrain?: string;
                     };
                 };
             };
@@ -3592,6 +4653,122 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/get-makes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Makes */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         "Toyota",
+                         *         "Honda"
+                         *       ]
+                         *     }
+                         */
+                        "application/json": {
+                            data?: string[];
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/get-models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Models */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": [
+                         *         "Camry",
+                         *         "Corolla"
+                         *       ]
+                         *     }
+                         */
+                        "application/json": {
+                            data?: string[];
+                        };
+                    };
+                };
+                /** @description Unprocessable Entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Validation failed.",
+                         *       "errors": {
+                         *         "make": [
+                         *           "The make field is required."
+                         *         ]
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            errors?: {
+                                make?: string[];
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3986,12 +5163,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Customer remark updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "remark": "Updated remark",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:10:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -3999,11 +5183,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                customer_remarks?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    remark?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -4100,11 +5289,21 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Deleted successfully."
+                         *       "message": "Customer remark deleted successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": []
+                         *       }
                          *     }
                          */
                         "application/json": {
                             message?: string;
+                            data?: {
+                                id?: number;
+                                title?: string;
+                                customer_remarks?: unknown[];
+                            };
                         };
                     };
                 };
@@ -4212,12 +5411,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Shop recommendation added successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "recommendation": "Replace brake pads",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -4225,11 +5431,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                shop_recommendations?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    recommendation?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -4432,12 +5643,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Shop recommendation updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "recommendation": "Updated recommendation",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:10:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -4445,11 +5663,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                shop_recommendations?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    recommendation?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -4546,11 +5769,21 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Deleted successfully."
+                         *       "message": "Shop recommendation deleted successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": []
+                         *       }
                          *     }
                          */
                         "application/json": {
                             message?: string;
+                            data?: {
+                                id?: number;
+                                title?: string;
+                                shop_recommendations?: unknown[];
+                            };
                         };
                     };
                 };
@@ -4658,12 +5891,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Customer remark added successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "remark": "Customer requested wash",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -4671,11 +5911,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                customer_remarks?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    remark?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -5153,7 +6398,96 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Show */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": {
+                         *         "id": 1,
+                         *         "first_name": "Jane",
+                         *         "last_name": "Smith",
+                         *         "email": "jane@example.com",
+                         *         "phone": "0501234567",
+                         *         "department_id": 1,
+                         *         "position": "Technician",
+                         *         "status": "active",
+                         *         "type": "employee",
+                         *         "track_attendance": true,
+                         *         "notify_owner_when_punch_in_out": false,
+                         *         "shop_calender_id": 1,
+                         *         "shop_timing_id": 1,
+                         *         "geo_fence_radius": 100,
+                         *         "created_at": "2026-03-24T12:00:00.000000Z",
+                         *         "updated_at": "2026-03-24T12:00:00.000000Z",
+                         *         "department": {
+                         *           "id": 1,
+                         *           "name": "Mechanical"
+                         *         },
+                         *         "shop_calender": {
+                         *           "id": 1,
+                         *           "title": "Default Calender"
+                         *         },
+                         *         "shop_timing": {
+                         *           "id": 1,
+                         *           "title": "Default Shift"
+                         *         }
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            data?: {
+                                id?: number;
+                                first_name?: string;
+                                last_name?: string;
+                                email?: string;
+                                phone?: string;
+                                department_id?: number;
+                                position?: string;
+                                status?: string;
+                                type?: string;
+                                track_attendance?: boolean;
+                                notify_owner_when_punch_in_out?: boolean;
+                                shop_calender_id?: number;
+                                shop_timing_id?: number;
+                                geo_fence_radius?: number;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                                department?: {
+                                    id?: number;
+                                    name?: string;
+                                };
+                                shop_calender?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                shop_timing?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
         /** Update */
         put: {
             parameters: {
@@ -5376,12 +6710,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Customer remark updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "remark": "Updated remark",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:10:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -5389,11 +6730,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                customer_remarks?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    remark?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -5490,11 +6836,21 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Deleted successfully."
+                         *       "message": "Customer remark deleted successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": []
+                         *       }
                          *     }
                          */
                         "application/json": {
                             message?: string;
+                            data?: {
+                                id?: number;
+                                title?: string;
+                                customer_remarks?: unknown[];
+                            };
                         };
                     };
                 };
@@ -5724,12 +7080,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Shop recommendation added successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "recommendation": "Replace brake pads",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -5737,11 +7100,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                shop_recommendations?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    recommendation?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -6072,12 +7440,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Shop recommendation updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "recommendation": "Updated recommendation",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:10:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -6085,11 +7460,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                shop_recommendations?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    recommendation?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -6188,11 +7568,21 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Deleted successfully."
+                         *       "message": "Shop recommendation deleted successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": []
+                         *       }
                          *     }
                          */
                         "application/json": {
                             message?: string;
+                            data?: {
+                                id?: number;
+                                title?: string;
+                                shop_recommendations?: unknown[];
+                            };
                         };
                     };
                 };
@@ -9471,9 +10861,26 @@ export interface paths {
                          *       "data": [
                          *         {
                          *           "id": 1,
-                         *           "name": "Sample Item",
+                         *           "title": "Job Card 001",
+                         *           "customer_id": 1,
+                         *           "vehicle_id": 1,
+                         *           "sales_person_id": 1,
+                         *           "status": "draft",
+                         *           "department_id": 1,
+                         *           "check_in_date": "2026-03-18",
+                         *           "km_in": 50000,
+                         *           "tax_inclusive": "Tax Inclusive",
+                         *           "discount_type": "no",
+                         *           "discount_at": "inclusive_of_tax",
                          *           "created_at": "2026-03-23T12:00:00.000000Z",
-                         *           "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *           "updated_at": "2026-03-23T12:00:00.000000Z",
+                         *           "labels": [],
+                         *           "documents": [],
+                         *           "purchase_orders_count": 0,
+                         *           "bills_count": 0,
+                         *           "expenses_count": 0,
+                         *           "tasks_count": 0,
+                         *           "appointments_count": 0
                          *         }
                          *       ],
                          *       "meta": {
@@ -9489,11 +10896,28 @@ export interface paths {
                         "application/json": {
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
+                                customer_id?: number;
+                                vehicle_id?: number;
+                                sales_person_id?: number;
+                                status?: string;
+                                department_id?: number;
+                                check_in_date?: string;
+                                km_in?: number;
+                                tax_inclusive?: string;
+                                discount_type?: string;
+                                discount_at?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
                                 updated_at?: string;
+                                labels?: unknown[];
+                                documents?: unknown[];
+                                purchase_orders_count?: number;
+                                bills_count?: number;
+                                expenses_count?: number;
+                                tasks_count?: number;
+                                appointments_count?: number;
                             }[];
                             meta?: {
                                 current_page?: number;
@@ -9524,7 +10948,10 @@ export interface paths {
                      *       "title": "Job Card 001",
                      *       "customer_id": 1,
                      *       "vehicle_id": 1,
-                     *       "status": "draft"
+                     *       "status": "draft",
+                     *       "tax_inclusive": "Tax Inclusive",
+                     *       "discount_type": "no",
+                     *       "discount_at": "inclusive_of_tax"
                      *     }
                      */
                     "application/json": {
@@ -9532,6 +10959,9 @@ export interface paths {
                         customer_id?: number;
                         vehicle_id?: number;
                         status?: string;
+                        tax_inclusive?: string;
+                        discount_type?: string;
+                        discount_at?: string;
                     };
                 };
             };
@@ -9547,7 +10977,17 @@ export interface paths {
                          *       "message": "Created successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
+                         *         "title": "Job Card 001",
+                         *         "customer_id": 1,
+                         *         "vehicle_id": 1,
+                         *         "sales_person_id": 1,
+                         *         "status": "draft",
+                         *         "department_id": null,
+                         *         "check_in_date": null,
+                         *         "km_in": null,
+                         *         "tax_inclusive": "Tax Inclusive",
+                         *         "discount_type": "no",
+                         *         "discount_at": "inclusive_of_tax",
                          *         "created_at": "2026-03-23T12:00:00.000000Z",
                          *         "updated_at": "2026-03-23T12:00:00.000000Z"
                          *       }
@@ -9557,7 +10997,17 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
+                                title?: string;
+                                customer_id?: number;
+                                vehicle_id?: number;
+                                sales_person_id?: number;
+                                status?: string;
+                                department_id?: string | null;
+                                check_in_date?: string | null;
+                                km_in?: string | null;
+                                tax_inclusive?: string;
+                                discount_type?: string;
+                                discount_at?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 /** Format: date-time */
@@ -9603,7 +11053,10 @@ export interface paths {
                      *       "km_in": 50000,
                      *       "label_ids": [
                      *         1
-                     *       ]
+                     *       ],
+                     *       "tax_inclusive": "Tax Exclusive",
+                     *       "discount_type": "transaction_level",
+                     *       "discount_at": "exclusive_of_tax"
                      *     }
                      */
                     "application/json": {
@@ -9613,6 +11066,9 @@ export interface paths {
                         check_in_date?: string;
                         km_in?: number;
                         label_ids?: number[];
+                        tax_inclusive?: string;
+                        discount_type?: string;
+                        discount_at?: string;
                     };
                 };
             };
@@ -9628,8 +11084,17 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "title": "Job Card 001 Updated",
+                         *         "customer_id": 1,
+                         *         "vehicle_id": 1,
+                         *         "sales_person_id": 1,
+                         *         "status": "check_in",
+                         *         "department_id": 1,
+                         *         "check_in_date": "2026-03-18",
+                         *         "km_in": 50000,
+                         *         "tax_inclusive": "Tax Exclusive",
+                         *         "discount_type": "transaction_level",
+                         *         "discount_at": "exclusive_of_tax",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
                          *     }
@@ -9638,9 +11103,17 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
+                                title?: string;
+                                customer_id?: number;
+                                vehicle_id?: number;
+                                sales_person_id?: number;
+                                status?: string;
+                                department_id?: number;
+                                check_in_date?: string;
+                                km_in?: number;
+                                tax_inclusive?: string;
+                                discount_type?: string;
+                                discount_at?: string;
                                 /** Format: date-time */
                                 updated_at?: string;
                             };
@@ -9728,8 +11201,12 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "title": "Job Card 001",
+                         *         "order_date": "2026-03-18",
+                         *         "status": "draft",
+                         *         "tax_inclusive": "Tax Inclusive",
+                         *         "discount_type": "no",
+                         *         "discount_at": "inclusive_of_tax",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
                          *     }
@@ -9738,9 +11215,12 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
+                                title?: string;
+                                order_date?: string;
+                                status?: string;
+                                tax_inclusive?: string;
+                                discount_type?: string;
+                                discount_at?: string;
                                 /** Format: date-time */
                                 updated_at?: string;
                             };
@@ -9798,8 +11278,11 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "title": "Job Card 001",
+                         *         "status": "in_progress",
+                         *         "tax_inclusive": "Tax Inclusive",
+                         *         "discount_type": "no",
+                         *         "discount_at": "inclusive_of_tax",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
                          *     }
@@ -9808,9 +11291,11 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
+                                title?: string;
+                                status?: string;
+                                tax_inclusive?: string;
+                                discount_type?: string;
+                                discount_at?: string;
                                 /** Format: date-time */
                                 updated_at?: string;
                             };
@@ -9865,12 +11350,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Customer remark added successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "remark": "Customer requested wash",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -9878,11 +11370,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                customer_remarks?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    remark?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -9937,12 +11434,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Customer remark updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "remark": "Updated remark",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:10:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -9950,11 +11454,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                customer_remarks?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    remark?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -9997,11 +11506,21 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Deleted successfully."
+                         *       "message": "Customer remark deleted successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "title": "Job Card 001",
+                         *         "customer_remarks": []
+                         *       }
                          *     }
                          */
                         "application/json": {
                             message?: string;
+                            data?: {
+                                id?: number;
+                                title?: string;
+                                customer_remarks?: unknown[];
+                            };
                         };
                     };
                 };
@@ -10052,12 +11571,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Shop recommendation added successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "recommendation": "Replace brake pads",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -10065,11 +11591,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                shop_recommendations?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    recommendation?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -10124,12 +11655,19 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Created successfully.",
+                         *       "message": "Shop recommendation updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
-                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": [
+                         *           {
+                         *             "id": 1,
+                         *             "job_card_id": 1,
+                         *             "recommendation": "Updated recommendation",
+                         *             "created_at": "2026-03-23T12:00:00.000000Z",
+                         *             "updated_at": "2026-03-23T12:10:00.000000Z"
+                         *           }
+                         *         ]
                          *       }
                          *     }
                          */
@@ -10137,11 +11675,16 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
-                                /** Format: date-time */
-                                updated_at?: string;
+                                title?: string;
+                                shop_recommendations?: {
+                                    id?: number;
+                                    job_card_id?: number;
+                                    recommendation?: string;
+                                    /** Format: date-time */
+                                    created_at?: string;
+                                    /** Format: date-time */
+                                    updated_at?: string;
+                                }[];
                             };
                         };
                     };
@@ -10184,11 +11727,21 @@ export interface paths {
                     content: {
                         /**
                          * @example {
-                         *       "message": "Deleted successfully."
+                         *       "message": "Shop recommendation deleted successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "title": "Job Card 001",
+                         *         "shop_recommendations": []
+                         *       }
                          *     }
                          */
                         "application/json": {
                             message?: string;
+                            data?: {
+                                id?: number;
+                                title?: string;
+                                shop_recommendations?: unknown[];
+                            };
                         };
                     };
                 };
@@ -10238,8 +11791,8 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "title": "Job Card 001",
+                         *         "attachments": "[\"job_card_attachments/file1.jpg\"]",
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
                          *     }
@@ -10248,9 +11801,8 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
+                                title?: string;
+                                attachments?: string;
                                 /** Format: date-time */
                                 updated_at?: string;
                             };
@@ -10364,8 +11916,8 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "title": "Job Card 001",
+                         *         "service_writer_id": 1,
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
                          *     }
@@ -10374,9 +11926,8 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
+                                title?: string;
+                                service_writer_id?: number;
                                 /** Format: date-time */
                                 updated_at?: string;
                             };
@@ -10434,8 +11985,8 @@ export interface paths {
                          *       "message": "Updated successfully.",
                          *       "data": {
                          *         "id": 1,
-                         *         "name": "Sample Item",
-                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "title": "Job Card 001",
+                         *         "sales_person_id": 1,
                          *         "updated_at": "2026-03-23T12:10:00.000000Z"
                          *       }
                          *     }
@@ -10444,9 +11995,8 @@ export interface paths {
                             message?: string;
                             data?: {
                                 id?: number;
-                                name?: string;
-                                /** Format: date-time */
-                                created_at?: string;
+                                title?: string;
+                                sales_person_id?: number;
                                 /** Format: date-time */
                                 updated_at?: string;
                             };
@@ -11152,7 +12702,100 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Show */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": {
+                         *         "id": 1,
+                         *         "shop_type_id": 1,
+                         *         "category_id": 1,
+                         *         "title": "Brake Pad",
+                         *         "sku": "BP-001",
+                         *         "part_number": "BP-001-A",
+                         *         "unit_type_id": 1,
+                         *         "manufactured_by": "Bosch",
+                         *         "description": "Front brake pad set",
+                         *         "location": "Rack A-3",
+                         *         "pricing_matrix": "Standard",
+                         *         "department_id": 1,
+                         *         "sales_information": true,
+                         *         "selling_price": "45.00",
+                         *         "sales_chart_of_account": 4000,
+                         *         "purchase_information": true,
+                         *         "purchase_chart_of_account": 5000,
+                         *         "purchase_preferred_vendor_id": 1,
+                         *         "purchase_price": "25.00",
+                         *         "track_inventory": true,
+                         *         "opening_stock": 10,
+                         *         "as_on_date": "2026-03-20",
+                         *         "min_stock": 2,
+                         *         "max_stock": 50,
+                         *         "inventory_chart_of_account": 3000,
+                         *         "tracking_type": 1,
+                         *         "inventory_purchase_price": "24.00",
+                         *         "is_active": true,
+                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            data?: {
+                                id?: number;
+                                shop_type_id?: number;
+                                category_id?: number;
+                                title?: string;
+                                sku?: string;
+                                part_number?: string;
+                                unit_type_id?: number;
+                                manufactured_by?: string;
+                                description?: string;
+                                location?: string;
+                                pricing_matrix?: string;
+                                department_id?: number;
+                                sales_information?: boolean;
+                                selling_price?: string;
+                                sales_chart_of_account?: number;
+                                purchase_information?: boolean;
+                                purchase_chart_of_account?: number;
+                                purchase_preferred_vendor_id?: number;
+                                purchase_price?: string;
+                                track_inventory?: boolean;
+                                opening_stock?: number;
+                                as_on_date?: string;
+                                min_stock?: number;
+                                max_stock?: number;
+                                inventory_chart_of_account?: number;
+                                tracking_type?: number;
+                                inventory_purchase_price?: string;
+                                is_active?: boolean;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
         /** Update */
         put: {
             parameters: {
@@ -12065,7 +13708,84 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Show */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": {
+                         *         "id": 1,
+                         *         "shop_type_id": 1,
+                         *         "category_id": 1,
+                         *         "labor_name": "Oil Change",
+                         *         "service_code": "SVC-001",
+                         *         "unit_type_id": 1,
+                         *         "labor_matrix": "Standard",
+                         *         "description": "Full synthetic oil change",
+                         *         "department_id": 1,
+                         *         "sales_information": true,
+                         *         "rate_type": "hourly",
+                         *         "labor_rate_id": 1,
+                         *         "labor_hours": "1.00",
+                         *         "sales_chart_of_account": 4000,
+                         *         "selling_price": "75.00",
+                         *         "purchase_information": false,
+                         *         "purchase_chart_of_account": null,
+                         *         "purchase_preferred_vendor_id": null,
+                         *         "purchase_price": null,
+                         *         "is_active": true,
+                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "updated_at": "2026-03-23T12:00:00.000000Z"
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            data?: {
+                                id?: number;
+                                shop_type_id?: number;
+                                category_id?: number;
+                                labor_name?: string;
+                                service_code?: string;
+                                unit_type_id?: number;
+                                labor_matrix?: string;
+                                description?: string;
+                                department_id?: number;
+                                sales_information?: boolean;
+                                rate_type?: string;
+                                labor_rate_id?: number;
+                                labor_hours?: string;
+                                sales_chart_of_account?: number;
+                                selling_price?: string;
+                                purchase_information?: boolean;
+                                purchase_chart_of_account?: string | null;
+                                purchase_preferred_vendor_id?: string | null;
+                                purchase_price?: string | null;
+                                is_active?: boolean;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
         /** Update */
         put: {
             parameters: {
@@ -15038,7 +16758,116 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Show */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "data": {
+                         *         "id": 1,
+                         *         "service_name": "Engine Service Group",
+                         *         "shop_type_id": 1,
+                         *         "code": "SG-001",
+                         *         "inventory_category_id": 1,
+                         *         "unit_type_id": 1,
+                         *         "department_id": 1,
+                         *         "service_description": "Common engine services",
+                         *         "show_as_lump_sum": false,
+                         *         "mark_as_recommended": true,
+                         *         "set_packaged_pricing": false,
+                         *         "selling_price": "100.00",
+                         *         "selling_chart_of_account": "4000",
+                         *         "is_active": true,
+                         *         "created_at": "2026-03-23T12:00:00.000000Z",
+                         *         "updated_at": "2026-03-23T12:00:00.000000Z",
+                         *         "shop_type": {
+                         *           "id": 1,
+                         *           "title": "Main Workshop"
+                         *         },
+                         *         "inventory_category": {
+                         *           "id": 1,
+                         *           "title": "Engine"
+                         *         },
+                         *         "unit_type": {
+                         *           "id": 1,
+                         *           "title": "Hour"
+                         *         },
+                         *         "department": {
+                         *           "id": 1,
+                         *           "name": "Service Department"
+                         *         },
+                         *         "labels": [
+                         *           {
+                         *             "id": 1,
+                         *             "title": "Recommended",
+                         *             "color_code": "#00AAFF"
+                         *           }
+                         *         ]
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            data?: {
+                                id?: number;
+                                service_name?: string;
+                                shop_type_id?: number;
+                                code?: string;
+                                inventory_category_id?: number;
+                                unit_type_id?: number;
+                                department_id?: number;
+                                service_description?: string;
+                                show_as_lump_sum?: boolean;
+                                mark_as_recommended?: boolean;
+                                set_packaged_pricing?: boolean;
+                                selling_price?: string;
+                                selling_chart_of_account?: string;
+                                is_active?: boolean;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                                shop_type?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                inventory_category?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                unit_type?: {
+                                    id?: number;
+                                    title?: string;
+                                };
+                                department?: {
+                                    id?: number;
+                                    name?: string;
+                                };
+                                labels?: {
+                                    id?: number;
+                                    title?: string;
+                                    color_code?: string;
+                                }[];
+                            };
+                        };
+                    };
+                };
+            };
+        };
         /** Update */
         put: {
             parameters: {
@@ -15129,6 +16958,64 @@ export interface paths {
                 };
             };
         };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/service-groups/{id}/toggle-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Toggle Status */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    /** @example {} */
+                    "application/json": Record<string, never>;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Service group status updated successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "is_active": false
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            data?: {
+                                id?: number;
+                                is_active?: boolean;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -21797,6 +23684,326 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/configurations/sales_tax_discount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Sales Tax Discount */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    /**
+                     * @example {
+                     *       "sell_rates_tax_inclusive": "Tax Exclusive",
+                     *       "give_discounts": "transaction_level"
+                     *     }
+                     */
+                    "application/json": {
+                        sell_rates_tax_inclusive?: string;
+                        give_discounts?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Sales tax and discount settings updated successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "sell_rates_tax_inclusive": "Tax Exclusive",
+                         *         "give_discounts": "transaction_level",
+                         *         "purchase_rates_tax_inclusive": "Tax Inclusive",
+                         *         "receive_discounts": "no",
+                         *         "enable_parts_issuing": false,
+                         *         "enable_digital_authorisation": false,
+                         *         "is_taxable_order": false,
+                         *         "customer_search_by_vehicle": false,
+                         *         "vehicle_search_by_customer": false,
+                         *         "odometer_in_check_in": false,
+                         *         "odometer_in_check_out": false,
+                         *         "customer_signature_in_check_in": false,
+                         *         "customer_signature_in_check_out": false,
+                         *         "set_packaged_pricing": false,
+                         *         "show_as_lump_sum": false,
+                         *         "mark_as_recommended": false,
+                         *         "created_at": "2026-03-30T16:00:00.000000Z",
+                         *         "updated_at": "2026-03-30T16:05:00.000000Z"
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            data?: {
+                                id?: number;
+                                sell_rates_tax_inclusive?: string;
+                                give_discounts?: string;
+                                purchase_rates_tax_inclusive?: string;
+                                receive_discounts?: string;
+                                enable_parts_issuing?: boolean;
+                                enable_digital_authorisation?: boolean;
+                                is_taxable_order?: boolean;
+                                customer_search_by_vehicle?: boolean;
+                                vehicle_search_by_customer?: boolean;
+                                odometer_in_check_in?: boolean;
+                                odometer_in_check_out?: boolean;
+                                customer_signature_in_check_in?: boolean;
+                                customer_signature_in_check_out?: boolean;
+                                set_packaged_pricing?: boolean;
+                                show_as_lump_sum?: boolean;
+                                mark_as_recommended?: boolean;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/configurations/purchase_tax_discount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Purchase Tax Discount */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    /**
+                     * @example {
+                     *       "purchase_rates_tax_inclusive": "Tax Exclusive",
+                     *       "receive_discounts": "line_item_level"
+                     *     }
+                     */
+                    "application/json": {
+                        purchase_rates_tax_inclusive?: string;
+                        receive_discounts?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "Purchase tax and discount settings updated successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "sell_rates_tax_inclusive": "Tax Inclusive",
+                         *         "give_discounts": "no",
+                         *         "purchase_rates_tax_inclusive": "Tax Exclusive",
+                         *         "receive_discounts": "line_item_level",
+                         *         "enable_parts_issuing": false,
+                         *         "enable_digital_authorisation": false,
+                         *         "is_taxable_order": false,
+                         *         "customer_search_by_vehicle": false,
+                         *         "vehicle_search_by_customer": false,
+                         *         "odometer_in_check_in": false,
+                         *         "odometer_in_check_out": false,
+                         *         "customer_signature_in_check_in": false,
+                         *         "customer_signature_in_check_out": false,
+                         *         "set_packaged_pricing": false,
+                         *         "show_as_lump_sum": false,
+                         *         "mark_as_recommended": false,
+                         *         "created_at": "2026-03-30T16:00:00.000000Z",
+                         *         "updated_at": "2026-03-30T16:10:00.000000Z"
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            data?: {
+                                id?: number;
+                                sell_rates_tax_inclusive?: string;
+                                give_discounts?: string;
+                                purchase_rates_tax_inclusive?: string;
+                                receive_discounts?: string;
+                                enable_parts_issuing?: boolean;
+                                enable_digital_authorisation?: boolean;
+                                is_taxable_order?: boolean;
+                                customer_search_by_vehicle?: boolean;
+                                vehicle_search_by_customer?: boolean;
+                                odometer_in_check_in?: boolean;
+                                odometer_in_check_out?: boolean;
+                                customer_signature_in_check_in?: boolean;
+                                customer_signature_in_check_out?: boolean;
+                                set_packaged_pricing?: boolean;
+                                show_as_lump_sum?: boolean;
+                                mark_as_recommended?: boolean;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/configurations/general_preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update General Preferences */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    /**
+                     * @example {
+                     *       "enable_parts_issuing": true,
+                     *       "enable_digital_authorisation": true,
+                     *       "is_taxable_order": true,
+                     *       "customer_search_by_vehicle": true,
+                     *       "vehicle_search_by_customer": false,
+                     *       "odometer_in_check_in": true,
+                     *       "odometer_in_check_out": true,
+                     *       "customer_signature_in_check_in": true,
+                     *       "customer_signature_in_check_out": false,
+                     *       "set_packaged_pricing": true,
+                     *       "show_as_lump_sum": false,
+                     *       "mark_as_recommended": true
+                     *     }
+                     */
+                    "application/json": {
+                        enable_parts_issuing?: boolean;
+                        enable_digital_authorisation?: boolean;
+                        is_taxable_order?: boolean;
+                        customer_search_by_vehicle?: boolean;
+                        vehicle_search_by_customer?: boolean;
+                        odometer_in_check_in?: boolean;
+                        odometer_in_check_out?: boolean;
+                        customer_signature_in_check_in?: boolean;
+                        customer_signature_in_check_out?: boolean;
+                        set_packaged_pricing?: boolean;
+                        show_as_lump_sum?: boolean;
+                        mark_as_recommended?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        /**
+                         * @example {
+                         *       "message": "General preferences updated successfully.",
+                         *       "data": {
+                         *         "id": 1,
+                         *         "sell_rates_tax_inclusive": "Tax Inclusive",
+                         *         "give_discounts": "no",
+                         *         "purchase_rates_tax_inclusive": "Tax Inclusive",
+                         *         "receive_discounts": "no",
+                         *         "enable_parts_issuing": true,
+                         *         "enable_digital_authorisation": true,
+                         *         "is_taxable_order": true,
+                         *         "customer_search_by_vehicle": true,
+                         *         "vehicle_search_by_customer": false,
+                         *         "odometer_in_check_in": true,
+                         *         "odometer_in_check_out": true,
+                         *         "customer_signature_in_check_in": true,
+                         *         "customer_signature_in_check_out": false,
+                         *         "set_packaged_pricing": true,
+                         *         "show_as_lump_sum": false,
+                         *         "mark_as_recommended": true,
+                         *         "created_at": "2026-03-30T16:00:00.000000Z",
+                         *         "updated_at": "2026-03-30T16:15:00.000000Z"
+                         *       }
+                         *     }
+                         */
+                        "application/json": {
+                            message?: string;
+                            data?: {
+                                id?: number;
+                                sell_rates_tax_inclusive?: string;
+                                give_discounts?: string;
+                                purchase_rates_tax_inclusive?: string;
+                                receive_discounts?: string;
+                                enable_parts_issuing?: boolean;
+                                enable_digital_authorisation?: boolean;
+                                is_taxable_order?: boolean;
+                                customer_search_by_vehicle?: boolean;
+                                vehicle_search_by_customer?: boolean;
+                                odometer_in_check_in?: boolean;
+                                odometer_in_check_out?: boolean;
+                                customer_signature_in_check_in?: boolean;
+                                customer_signature_in_check_out?: boolean;
+                                set_packaged_pricing?: boolean;
+                                show_as_lump_sum?: boolean;
+                                mark_as_recommended?: boolean;
+                                /** Format: date-time */
+                                created_at?: string;
+                                /** Format: date-time */
+                                updated_at?: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
